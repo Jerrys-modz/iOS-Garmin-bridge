@@ -15,10 +15,10 @@ sleep 3
 /connectiq/bin/connectiq > /out/simulator.log 2>&1 &
 sleep 15
 import -window root /out/01-simulator-started.png
-/connectiq/bin/monkeydo /tmp/bridge.prg "$DEVICE" > /out/monkeydo.log 2>&1 &
-for t in 10 20 30 45; do
-  sleep 10
-  import -window root -crop 446x607+0+0 +repage "/out/app-after-${t}s.png"
-done
+ps aux > /out/ps-before.txt
+(timeout 60 /connectiq/bin/monkeydo /tmp/bridge.prg "$DEVICE" > /out/monkeydo.log 2>&1; echo "monkeydo exit $?" >> /out/monkeydo.log) &
+sleep 25
+ps aux > /out/ps-after.txt
+import -window root -crop 446x607+0+0 +repage /out/app.png
 xwininfo -root -tree > /out/windows.txt 2>&1
 echo captured
