@@ -54,3 +54,41 @@ jobs:
           git add -A
           git commit -m "Watch screenshots for ${GITHUB_SHA::7}" || exit 0
           git push origin ci-screenshots
+
+  baseline:
+    name: Image baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run the image's own tester on a trivial app
+        run: |
+          mkdir -p hello/source hello/resources/drawables hello/resources/strings hello/bin
+          cp watch/resources/drawables/launcher_icon.png hello/resources/drawables/
+          cat > hello/manifest.xml <<'XML'
+          <?xml version="1.0"?>
+          <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+              <iq:application entry="HelloApp" id="b43d2a5ecd6f44c4a1ddbef45471a099" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.4.0" name="@Strings.AppName" type="watch-app" version="0.1.0">
+                  <iq:products><iq:product id="fenix7"/></iq:products>
+                  <iq:permissions/><iq:languages/><iq:barrels/>
+              </iq:application>
+          </iq:manifest>
+          XML
+          echo 'project.manifest = manifest.xml' > hello/monkey.jungle
+          echo '<strings><string id="AppName">Hello</string></strings>' > hello/resources/strings/strings.xml
+          echo '<drawables><bitmap id="LauncherIcon" filename="launcher_icon.png"/></drawables>' > hello/resources/drawables/drawables.xml
+          cat > hello/source/HelloApp.mc <<'MC'
+          import Toybox.Application;
+          import Toybox.Lang;
+          import Toybox.Test;
+          import Toybox.WatchUi;
+          class HelloApp extends Application.AppBase {
+              function initialize() { AppBase.initialize(); }
+              function getInitialView() as [Views] or [Views, InputDelegates] { return [new WatchUi.View()]; }
+          }
+          (:test)
+          function passes(logger as Test.Logger) as Boolean { return true; }
+          MC
+          timeout 180 docker run --rm -v "$PWD/hello:/app" -w /app ghcr.io/matco/connectiq-tester:latest fenix7; echo "exit $?"
