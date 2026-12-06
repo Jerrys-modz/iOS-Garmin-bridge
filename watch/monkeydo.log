@@ -1,0 +1,23 @@
++ '[' -z fenix7 ']'
++ '[' fenix7 == -n ']'
++ '[' fenix7 == -a ']'
++ '[' fenix7 == -t ']'
++ '[' /tmp/bridge.prg == -h ']'
++ '[' /tmp/bridge.prg == --help ']'
++++ dirname /connectiq/bin/monkeydo
+++ cd /connectiq/bin
+++ pwd
++ MB_HOME=/connectiq/bin
++ PRG_PATH=/tmp/bridge.prg
++++ basename /tmp/bridge.prg
++++ tr '[:lower:]' '[:upper:]'
+++ echo BRIDGE.PRG
++ FILE=BRIDGE.PRG
++ DEVICE_ID=fenix7
++ TEST_NAME=
++ TEST_FLAG=
++ ADDITIONAL_FILE_FLAG=
++ ADDITIONAL_FILE=
++ RUN_NATIVE_PAIRING_FLAG=
++ '[' '!' -z '' ']'
++ java -classpath /connectiq/bin/monkeybrains.jar com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux -f /tmp/bridge.prg -d fenix7 -s /connectiq/bin/shell

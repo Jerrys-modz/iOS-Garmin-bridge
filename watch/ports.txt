@@ -1,0 +1,2 @@
+/app/capture.sh: line 25: ss: command not found
+/app/capture.sh: line 25: netstat: command not found
