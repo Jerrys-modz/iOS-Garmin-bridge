@@ -1,9 +1,14 @@
 name: Watch app
 
-# Compiles the Monkey C watch app with Garmin's Connect IQ SDK.
-# Manual only for now: the SDK installs, but the device definitions (fenix7 and the rest) come from
-# Garmin's SDK Manager, which needs a Garmin login, so the compile stops at the device lookup.
+# Compiles the Monkey C watch app. Garmin hands out device definitions only through its SDK Manager
+# (login required), so this uses the community image ghcr.io/matco/connectiq-tester, which bundles
+# the SDK and the device files.
 on:
+  pull_request:
+    paths: ['watch/**', '.github/workflows/watch.yml']
+  push:
+    branches: [main]
+    paths: ['watch/**', '.github/workflows/watch.yml']
   workflow_dispatch:
 
 permissions:
@@ -19,26 +24,18 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - name: Install the Connect IQ SDK
+      - name: Compile for every watch in the manifest
         run: |
           set -euo pipefail
-          curl -fsSL https://developer.garmin.com/downloads/connect-iq/sdks/sdks.json -o sdks.json
-          file=$(jq -r 'last.linux' sdks.json)
-          url="https://developer.garmin.com/downloads/connect-iq/sdks/$file"
-          echo "sdk url: $url"
-          curl -fsSL "$url" -o sdk.zip
-          mkdir -p "$HOME/ciq" && unzip -q sdk.zip -d "$HOME/ciq"
-          echo "CIQ_SDK=$(dirname "$(find "$HOME/ciq" -name monkeyc -path '*bin*' | head -1)")" >> "$GITHUB_ENV"
-
-      - name: Compile
-        working-directory: watch
-        run: |
-          set -euo pipefail
-          openssl genrsa -out key.pem 4096
-          openssl pkcs8 -topk8 -inform PEM -outform DER -in key.pem -out developer_key.der -nocrypt
-          "$CIQ_SDK/monkeyc" -f monkey.jungle -o bridge.prg -y developer_key.der -d fenix7 -w
+          docker run --rm --entrypoint bash -v "$PWD/watch:/app" -w /app ghcr.io/matco/connectiq-tester:latest -c '
+            set -euo pipefail
+            monkeyc=$(command -v monkeyc || find / -name monkeyc -path "*bin*" 2>/dev/null | head -1)
+            echo "monkeyc: $monkeyc"
+            "$monkeyc" --version
+            ls "$HOME/.Garmin/ConnectIQ/Devices" 2>/dev/null | head -50 || true
+            openssl genrsa -out /tmp/key.pem 4096
+            openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/key.pem -out /tmp/key.der -nocrypt
+            for d in $(grep -o "product id=\"[a-z0-9]*\"" manifest.xml | cut -d\" -f2); do
+              echo "== $d"
+              "$monkeyc" -f monkey.jungle -o /tmp/bridge-$d.prg -y /tmp/key.der -d $d -w
+            done'
