@@ -18,35 +18,7 @@ sleep 3
 simulator > /out/simulator.log 2>&1 &
 sleep 8
 cp /tmp/fb/Xvfb_screen0 /out/01-simulator-started.xwd
-# Baseline: does a trivial test app run through the image's own path?
-mkdir -p /tmp/hello/source /tmp/hello/resources/drawables /tmp/hello/resources/strings
-cp /app/resources/drawables/* /tmp/hello/resources/drawables/ 2>/dev/null
-cat > /tmp/hello/manifest.xml <<'XML'
-<?xml version="1.0"?>
-<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
-    <iq:application entry="HelloApp" id="b43d2a5ecd6f44c4a1ddbef45471a099" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.4.0" name="@Strings.AppName" type="watch-app" version="0.1.0">
-        <iq:products><iq:product id="fenix7"/></iq:products>
-        <iq:permissions/><iq:languages/><iq:barrels/>
-    </iq:application>
-</iq:manifest>
-XML
-echo 'project.manifest = manifest.xml' > /tmp/hello/monkey.jungle
-echo '<strings><string id="AppName">Hello</string></strings>' > /tmp/hello/resources/strings/strings.xml
-echo '<drawables><bitmap id="LauncherIcon" filename="launcher_icon.png"/></drawables>' > /tmp/hello/resources/drawables/drawables.xml
-cat > /tmp/hello/source/HelloApp.mc <<'MC'
-import Toybox.Application;
-import Toybox.Lang;
-import Toybox.Test;
-import Toybox.WatchUi;
-class HelloApp extends Application.AppBase {
-    function initialize() { AppBase.initialize(); }
-    function getInitialView() as [Views] or [Views, InputDelegates] { return [new WatchUi.View()]; }
-}
-(:test)
-function passes(logger as Test.Logger) as Boolean { return true; }
-MC
-(cd /tmp/hello && /connectiq/bin/monkeyc -f monkey.jungle -o /tmp/hello.prg -y /tmp/key.der -d fenix7 -t > /out/hello-compile.txt 2>&1)
-timeout 60 /connectiq/bin/monkeydo /tmp/hello.prg fenix7 -t > /out/hello-test.txt 2>&1; echo "exit $?" >> /out/hello-test.txt
+( printf 'help\n'; sleep 3; printf 'help device\n'; sleep 3 ) | timeout 15 /connectiq/bin/shell --transport=tcp --transport_args=127.0.0.1:1234 > /out/shell-help.txt 2>&1
 cp /tmp/fb/Xvfb_screen0 /out/after-hello.xwd
 pkill -f MonkeyDoDeux; sleep 2
 apt-get update -qq >/dev/null && apt-get install -y -qq xdotool >/dev/null 2>&1
