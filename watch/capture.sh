@@ -115,11 +115,7 @@ run_variant() {
     xdotool mousemove 140 533; sleep 1
     xdotool mousemove 330 533; sleep 1
     xdotool mousemove 380 533 click 1
-    if [ "$variant" = alert ]; then
-      for t in 1 2 3 4 5 6 7 8; do sleep 1; shot "$device-t$t"; done
-    else
-      sleep 6
-    fi
+    sleep 4
   fi
   case "$variant" in
     glance)
@@ -129,8 +125,8 @@ run_variant() {
       xdotool key Down Down; sleep 2; shot "$device-2-menu-scrolled"
       xdotool key Down Down Down; sleep 2; shot "$device-3-menu-scripts" ;;
     alert)
-      sleep 2; shot "$device-4-alert"
-      xdotool key Return; sleep 3; shot "$device-5-replies" ;;
+      shot "$device-4-alert"
+      xdotool key Return; sleep 2; shot "$device-5-replies" ;;
   esac
   pkill -f MonkeyDoDeux; pkill -x shell; pkill -x simulator; pkill Xvfb; sleep 2
 }
