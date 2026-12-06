@@ -18,7 +18,7 @@ sleep 3
 simulator > /out/simulator.log 2>&1 &
 sleep 8
 cp /tmp/fb/Xvfb_screen0 /out/01-simulator-started.xwd
-( printf 'help ciq\n'; sleep 3; printf 'help push\n'; sleep 3; printf 'ciq\n'; sleep 3 ) | timeout 15 /connectiq/bin/shell --transport=tcp --transport_args=127.0.0.1:1234 > /out/shell-help.txt 2>&1
+( sleep 2; printf 'ciq\n'; sleep 4; printf 'push /tmp/bridge.prg GARMIN/APPS/BRIDGE.PRG\n'; sleep 8; printf 'uptime\n'; sleep 20 ) | timeout 45 /connectiq/bin/shell --transport=tcp --transport_args=127.0.0.1:1234 > /out/shell-help.txt 2>&1
 cp /tmp/fb/Xvfb_screen0 /out/after-hello.xwd
 pkill -f MonkeyDoDeux; sleep 2
 apt-get update -qq >/dev/null && apt-get install -y -qq xdotool >/dev/null 2>&1
