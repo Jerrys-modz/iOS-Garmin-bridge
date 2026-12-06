@@ -84,10 +84,6 @@ MC
   # No network in the demo: keep the sample states instead of fetching them.
   sed -i 's/^    function refresh() as Void {/&\n        return;/' "$dir/source/MainDelegate.mc"
   sed -i 's/^        _delegate.refresh();//' "$dir/source/BridgeApp.mc"
-  # The simulator starts a glance and will not open the app from it, so the app screens are shot
-  # without one; the glance variant keeps it.
-  [ "$variant" = glance ] || sed -i 's/return \[new BridgeGlance()\];/return null;/' "$dir/source/BridgeApp.mc"
-  sed -i 's/^    private function registerBackground() as Void {/&\n        return;/' "$dir/source/BridgeApp.mc"
   sed -i 's/^import Toybox.Application;/&\nimport Toybox.System;/' "$dir/source/MainMenu.mc"
   sed -i 's/^        return menu;/        System.println("menu built, entities=" + HaConfig.entityIds().size() + " scripts=" + HaConfig.scriptIds().size() + " configured=" + HaConfig.isConfigured());\n        return menu;/' "$dir/source/MainMenu.mc"
   (cd "$dir" && monkeyc -f monkey.jungle -d "$device" -o bin/app.prg -y /tmp/key.der) || return 1
@@ -111,12 +107,13 @@ run_variant() {
   echo "main window: ${W:-none}" >> /out/focus.txt
   [ -n "${W:-}" ] && xdotool windowfocus "$W"
   xdotool mousemove 220 300; sleep 1
-  xdotool mousemove 73 12 click 1; sleep 1
-  xdotool mousemove 140 533; sleep 2
-  shot "$device-0-glance-mode-menu"
-  xdotool mousemove 330 533; sleep 2
-  shot "$device-0-glance-mode-sub"
-  xdotool key Escape Escape
+  if [ "$variant" != glance ]; then
+    # Settings > Glance Launch Mode > Launch in Normal mode, so the app opens instead of its glance.
+    xdotool mousemove 73 12 click 1; sleep 1
+    xdotool mousemove 140 533; sleep 1
+    xdotool mousemove 330 533; sleep 1
+    xdotool mousemove 380 533 click 1; sleep 6
+  fi
   case "$variant" in
     glance)
       shot "$device-0-glance" ;;
