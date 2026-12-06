@@ -15,8 +15,8 @@ cat /usr/local/bin/* 2>/dev/null | head -80 > /out/entrypoint.txt
 export DISPLAY=:99
 Xvfb :99 -screen 0 1280x1024x24 &
 sleep 3
-/connectiq/bin/connectiq > /out/simulator.log 2>&1 &
-sleep 40
+simulator > /out/simulator.log 2>&1 &
+sleep 8
 import -window root /out/01-simulator-started.png
 ps aux > /out/ps-before.txt
 (timeout 60 /connectiq/bin/monkeydo /tmp/bridge.prg "$DEVICE" > /out/monkeydo.log 2>&1; echo "monkeydo exit $?" >> /out/monkeydo.log) &
