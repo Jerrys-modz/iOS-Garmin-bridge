@@ -1,0 +1,11 @@
+
+Error: Illegal Access (Out of Bounds)
+Details: Failed invoking <symbol>
+Stack: 
+  - onStart() at /tmp/demo-menu-fenix7/source/BridgeApp.mc:28 0x100003ea 
+
+Error: Illegal Access (Out of Bounds)
+Details: Failed invoking <symbol>
+Stack: 
+  - onStart() at /tmp/demo-menu-fenix7/source/BridgeApp.mc:28 0x100003ea 
+Encountered an app crash.
