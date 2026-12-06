@@ -23,9 +23,10 @@ class BridgeApp extends Application.AppBase {
         AppBase.initialize();
     }
 
+    // onStart also runs in the glance and background processes, where PhoneMessages and the views
+    // do not exist, so only code that every process can reach goes here.
     function onStart(state as Dictionary or Null) as Void {
         registerBackground();
-        PhoneMessages.register();
     }
 
     function onSettingsChanged() as Void {
@@ -45,6 +46,7 @@ class BridgeApp extends Application.AppBase {
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
+        PhoneMessages.register();
         var view = MainMenu.build();
         _delegate = new MainDelegate(view);
         _delegate.refresh();

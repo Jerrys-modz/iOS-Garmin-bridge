@@ -69,7 +69,7 @@ class DemoSeed {
 }
 MC
   sed -i 's/^    private var _delegate as MainDelegate or Null;/&\n    private var _demo as DemoSeed or Null;/' "$dir/source/BridgeApp.mc"
-  sed -i 's/^    function onStart(state as Dictionary or Null) as Void {/&\n        _demo = new DemoSeed();\n        _demo.run();/' "$dir/source/BridgeApp.mc"
+  sed -i 's/^        PhoneMessages.register();/&\n        _demo = new DemoSeed();\n        _demo.run();/' "$dir/source/BridgeApp.mc"
   sed -i 's/^import Toybox.Application;/&\nimport Toybox.Communications;/' "$dir/source/BridgeApp.mc"
   (cd "$dir" && monkeyc -f monkey.jungle -d "$device" -o bin/app.prg -y /tmp/key.der) || return 1
 }
