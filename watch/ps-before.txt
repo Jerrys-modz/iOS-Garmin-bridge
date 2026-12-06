@@ -1,6 +1,5 @@
 USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
-root           1  0.0  0.0   4372  3284 ?        Ss   21:26   0:00 bash /app/capture.sh
-root         936  0.0  0.4 212724 70736 ?        S    21:26   0:00 Xvfb :99 -screen 0 1280x1024x24
-root         940  0.0  0.0   4372  3280 ?        S    21:26   0:00 /bin/bash /connectiq/bin/connectiq
-root         945  0.3  0.7 1438288 128372 ?      Sl   21:26   0:00 /connectiq/bin/simulator
-root         980  0.0  0.0   7080  3152 ?        R    21:27   0:00 ps aux
+root           1  0.1  0.0   4372  3324 ?        Ss   21:28   0:00 bash /app/capture.sh
+root         937  0.2  0.4 212792 72584 ?        S    21:29   0:00 Xvfb :99 -screen 0 1280x1024x24
+root         941  1.5  0.7 1438292 127684 ?      Sl   21:29   0:00 simulator
+root         977  0.0  0.0   7080  3056 ?        R    21:29   0:00 ps aux
