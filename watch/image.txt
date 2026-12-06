@@ -1,1 +1,0 @@
-["/bin/bash","/connectiq/bin/tester.sh"] null ["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/connectiq/bin","CONNECT_IQ_HOME=/connectiq"]

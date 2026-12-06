@@ -1,9 +1,0 @@
-USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
-root           1  0.0  0.0   4372  3312 ?        Ss   22:23   0:00 bash /app/capture.sh
-root          46  0.3  0.4 220216 75812 ?        S    22:23   0:00 Xvfb :99 -screen 0 1280x1024x24 -fbdir /tmp/fb
-root          50  2.1  0.8 1776932 137564 ?      Sl   22:23   0:00 simulator
-root          84  0.0  0.0   2808  1588 ?        S    22:24   0:00 timeout 60 bash -x /connectiq/bin/monkeydo /tmp/bridge.prg fenix7
-root          86  0.0  0.0   4372  3376 ?        S    22:24   0:00 bash -x /connectiq/bin/monkeydo /tmp/bridge.prg fenix7
-root          93  1.3  0.3 7215428 56056 ?       Sl   22:24   0:00 java -classpath /connectiq/bin/monkeybrains.jar com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux -f /tmp/bridge.prg -d fenix7 -s /connectiq/bin/shell
-root         123  0.0  0.0  88036  3232 ?        Sl   22:24   0:00 /connectiq/bin/shell --transport=tcp --transport_args=127.0.0.1:1234
-root         138  0.0  0.0   7080  3108 ?        R    22:24   0:00 ps aux
