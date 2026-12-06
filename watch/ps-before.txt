@@ -1,5 +1,5 @@
 USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
-root           1  0.1  0.0   4372  3312 ?        Ss   21:34   0:00 bash /app/capture.sh
-root         936  0.3  0.4 212972 73004 ?        S    21:35   0:00 Xvfb :99 -screen 0 1280x1024x24
-root         940  1.5  0.7 1438292 128616 ?      Sl   21:35   0:00 simulator
-root         976  0.0  0.0   7080  2932 ?        R    21:35   0:00 ps aux
+root           1  0.0  0.0   4372  3348 ?        Ss   21:38   0:00 bash /app/capture.sh
+root         936  0.1  0.4 212924 70892 ?        S    21:38   0:00 Xvfb :99 -screen 0 1280x1024x24
+root         940  1.0  0.7 1438296 129592 ?      Sl   21:38   0:00 simulator
+root         976  0.0  0.0   7080  3116 ?        R    21:38   0:00 ps aux
