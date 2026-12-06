@@ -126,7 +126,7 @@ run_variant() {
       xdotool key Down Down Down; sleep 2; shot "$device-3-menu-scripts" ;;
     alert)
       shot "$device-4-alert"
-      xdotool key Return; sleep 2; shot "$device-5-replies" ;;
+      xdotool mousemove 208 300 click 1; sleep 2; shot "$device-5-replies" ;;
   esac
   pkill -f MonkeyDoDeux; pkill -x shell; pkill -x simulator; pkill Xvfb; sleep 2
 }
