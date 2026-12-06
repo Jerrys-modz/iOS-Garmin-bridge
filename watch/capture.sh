@@ -1,41 +1,24 @@
 #!/usr/bin/env bash
-# Runs inside the connectiq-tester image: compile, boot the simulator on a virtual display, load the
-# app and take screenshots of the whole display into /out.
+# Runs inside the connectiq-tester image. Follows the image's own tester.sh (compile, Xvfb on :1,
+# `simulator`, a short wait, `monkeydo`) and adds screenshots of the virtual display.
 set -uo pipefail
 DEVICE="${DEVICE:-fenix7}"
 
-openssl genrsa -out /tmp/key.pem 2048 2>/dev/null
+openssl genrsa -out /tmp/key.pem 4096 2>/dev/null
 openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/key.pem -out /tmp/key.der -nocrypt
-/connectiq/bin/monkeyc -f monkey.jungle -o /tmp/bridge.prg -y /tmp/key.der -d "$DEVICE" -w || exit 1
+mkdir -p bin
+monkeyc -f monkey.jungle -d "$DEVICE" -o bin/app.prg -y /tmp/key.der || exit 1
 
-cat /connectiq/bin/tester.sh > /out/tester.txt 2>&1
-ls /usr/local/bin / > /out/ls.txt 2>&1
-cat /usr/local/bin/* 2>/dev/null | head -80 > /out/entrypoint.txt
-export DISPLAY=:99
+export DISPLAY=:1
 mkdir -p /tmp/fb
-Xvfb :99 -screen 0 1280x1024x24 -fbdir /tmp/fb &
-sleep 3
+Xvfb "$DISPLAY" -screen 0 1280x1024x24 -fbdir /tmp/fb &
 simulator > /out/simulator.log 2>&1 &
-sleep 8
-cp /tmp/fb/Xvfb_screen0 /out/01-simulator-started.xwd
-(timeout 60 bash -x /connectiq/bin/monkeydo /tmp/bridge.prg "$DEVICE" > /out/monkeydo.log 2>&1 &)
-sleep 25
-pid=$(pgrep -f MonkeyDoDeux | head -1)
-kill -3 "$pid"
-sleep 2
-ps aux > /out/ps-after.txt
-cp /tmp/fb/Xvfb_screen0 /out/after-hello.xwd
-pkill -f MonkeyDoDeux; sleep 2
-apt-get update -qq >/dev/null && apt-get install -y -qq xdotool >/dev/null 2>&1
-xdotool mousemove 18 12 click 1
-sleep 2
-cp /tmp/fb/Xvfb_screen0 /out/menu-file.xwd
-xdotool key Escape
-xdotool mousemove 73 12 click 1
-sleep 2
-cp /tmp/fb/Xvfb_screen0 /out/menu-settings.xwd
-xdotool key Escape
-xdotool mousemove 150 12 click 1
-sleep 2
-cp /tmp/fb/Xvfb_screen0 /out/menu-simulation.xwd
+sleep 5
+cp /tmp/fb/Xvfb_screen0 /out/01-booted.xwd
+
+monkeydo bin/app.prg "$DEVICE" > /out/monkeydo.log 2>&1 &
+for t in 1 2 3 4; do
+  sleep 8
+  cp /tmp/fb/Xvfb_screen0 "/out/02-app-$t.xwd"
+done
 echo captured
