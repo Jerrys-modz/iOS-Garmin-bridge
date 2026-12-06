@@ -11,7 +11,7 @@ describe('Home Assistant client', () => {
       calls.push([url, init]);
       return ok({ state: 'locked', attributes: { friendly_name: 'Front door' } });
     };
-    const out = await fetchStates(creds, { baseUrl: creds.baseUrl, entities: ['lock.front_door'], scripts: [] }, doFetch);
+    const out = await fetchStates(creds, { baseUrl: creds.baseUrl, entities: ['lock.front_door'], scripts: [], replies: [], replyShortcut: '' }, doFetch);
     expect(out).toEqual([{ entityId: 'lock.front_door', name: 'Front door', state: 'locked' }]);
     expect(calls[0][0]).toBe('https://ha.example.com/api/states/lock.front_door');
     expect((calls[0][1]?.headers as Record<string, string>).Authorization).toBe('Bearer t0ken');
@@ -19,12 +19,12 @@ describe('Home Assistant client', () => {
 
   it('marks a failed entity unavailable but keeps the others', async () => {
     const doFetch = async (url: string) => (url.endsWith('a.one') ? fail(404) : ok({ state: 'on', attributes: {} }));
-    const out = await fetchStates(creds, { baseUrl: creds.baseUrl, entities: ['a.one', 'b.two'], scripts: [] }, doFetch);
+    const out = await fetchStates(creds, { baseUrl: creds.baseUrl, entities: ['a.one', 'b.two'], scripts: [], replies: [], replyShortcut: '' }, doFetch);
     expect(out.map((s) => s.state)).toEqual(['unavailable', 'on']);
   });
 
   it('surfaces a rejected token', async () => {
-    await expect(fetchStates(creds, { baseUrl: creds.baseUrl, entities: ['a.one'], scripts: [] }, async () => fail(401))).rejects.toMatchObject({ status: 401 });
+    await expect(fetchStates(creds, { baseUrl: creds.baseUrl, entities: ['a.one'], scripts: [], replies: [], replyShortcut: '' }, async () => fail(401))).rejects.toMatchObject({ status: 401 });
   });
 
   it('posts the script entity id', async () => {

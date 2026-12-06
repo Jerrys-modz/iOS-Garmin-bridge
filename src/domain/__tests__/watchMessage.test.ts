@@ -3,7 +3,8 @@ import { decodeWatchMessage, encodeWatchMessage, MAX_BODY, MAX_TITLE, type Watch
 describe('watch messages', () => {
   it.each<WatchMessage>([
     { kind: 'alert', title: 'Door', body: 'Front door opened' },
-    { kind: 'reply', id: 'on-my-way' },
+    { kind: 'alert', title: 'Door', body: 'Opened', replies: ['Yes', 'No'] },
+    { kind: 'reply', id: '1' },
     { kind: 'script', entityId: 'script.good_night' },
   ])('round trips %j', (message) => {
     expect(decodeWatchMessage(encodeWatchMessage(message))).toEqual(message);

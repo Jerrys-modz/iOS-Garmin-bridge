@@ -2,10 +2,8 @@ import { Link } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { isConfigured } from '@/domain/config';
-import { encodeWatchMessage } from '@/domain/watchMessage';
 import { fetchStates, runScript, type EntityState } from '@/ha/client';
 import { useConfig } from '@/storage/useConfig';
-import { getWatchChannel } from '@/watch/channel';
 import { Body, Button, Card, Heading } from '@/ui/components';
 
 export default function Home() {
@@ -49,16 +47,6 @@ export default function Home() {
     }
   };
 
-  const channel = getWatchChannel();
-  const testWatch = async () => {
-    try {
-      await channel.send({ kind: 'alert', title: 'Garmin Bridge', body: 'Test alert from your phone' });
-      setMessage(`Sent ${JSON.stringify(encodeWatchMessage({ kind: 'alert', title: 'Garmin Bridge', body: 'Test alert from your phone' }))}`);
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : 'Something went wrong');
-    }
-  };
-
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
       {!ready ? (
@@ -92,14 +80,10 @@ export default function Home() {
           ) : null}
         </>
       )}
-      <Card>
-        <Heading>Watch link</Heading>
-        <Body muted>
-          {channel.available ? 'Connected to the Connect IQ app.' : 'Not built yet. The watch app works on its own over Garmin Connect.'}
-        </Body>
-        <Button label="Send test alert" onPress={() => void testWatch()} disabled={!channel.available} />
-      </Card>
       {message ? <Body muted>{message}</Body> : null}
+      <Link href="/watch">
+        <Body>Watch link</Body>
+      </Link>
       <Link href="/focus">
         <Body>Focus sync guide</Body>
       </Link>

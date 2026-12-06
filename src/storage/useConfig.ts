@@ -33,6 +33,8 @@ export async function loadConfig(): Promise<void> {
         baseUrl: typeof data.baseUrl === 'string' ? data.baseUrl : '',
         entities: Array.isArray(data.entities) ? data.entities.filter((x) => typeof x === 'string') : [],
         scripts: Array.isArray(data.scripts) ? data.scripts.filter((x) => typeof x === 'string') : [],
+        replies: Array.isArray(data.replies) ? data.replies.filter((x) => typeof x === 'string') : [],
+        replyShortcut: typeof data.replyShortcut === 'string' ? data.replyShortcut : '',
       };
     }
   } catch {

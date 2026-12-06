@@ -35,7 +35,9 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:ci": "jest --ci --coverage",
-    "build:device": "eas build --platform ios --profile development"
+    "build:device": "eas build --platform ios --profile development",
+    "fetch:ciq": "bash scripts/fetch-ciq-sdk.sh",
+    "eas-build-post-install": "bash scripts/fetch-ciq-sdk.sh"
   },
   "private": true,
   "jest": {

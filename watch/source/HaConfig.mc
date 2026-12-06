@@ -39,14 +39,18 @@ module HaConfig {
     }
 
     function splitList(csv as String) as Array<String> {
+        return splitOn(csv, ",");
+    }
+
+    function splitOn(text as String, separator as String) as Array<String> {
         var out = [] as Array<String>;
-        var rest = csv;
+        var rest = text;
         while (rest.length() > 0) {
-            var comma = rest.find(",");
+            var comma = rest.find(separator);
             var part = rest;
             if (comma != null) {
                 part = rest.substring(0, comma);
-                rest = rest.substring(comma + 1, rest.length());
+                rest = rest.substring(comma + separator.length(), rest.length());
             } else {
                 rest = "";
             }

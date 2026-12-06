@@ -1,13 +1,15 @@
 # Watch link (stage B2)
 
-`src/watch/channel.ts` defines `WatchChannel`. The app uses a stub until a native module registers a real one with `setWatchChannel`.
+`modules/connectiq` is a local Expo module (Swift) around Garmin's Connect IQ iOS SDK. `src/watch/connectIqChannel.ts` wraps it as a `WatchChannel`; without the module (Expo Go, tests) `src/watch/index.ts` falls back to a stub, so the rest of the app still runs.
 
-## Plan
+## Build
 
-1. Download `ConnectIQ.xcframework` from Garmin's [connectiq-companion-app-sdk-ios](https://github.com/garmin/connectiq-companion-app-sdk-ios).
-2. Create a local Expo module (`npx create-expo-module --local`) that wraps it in Swift: device selection through Garmin Connect Mobile, `registerForAppMessages`, `sendMessage`.
-3. Add a config plugin that sets the URL scheme Garmin Connect Mobile returns to and `LSApplicationQueriesSchemes: gcm-ciq`.
-4. Expose `send(message)` and an `onMessage` event using `encodeWatchMessage` / `decodeWatchMessage`.
-5. Build with a development build (`eas build --profile development`); Expo Go cannot load it.
+1. `npm run fetch:ciq` downloads `ConnectIQ.xcframework` from Garmin into `modules/connectiq/ios/Frameworks` (git-ignored; EAS runs it in `eas-build-post-install`).
+2. `npx expo run:ios` or `eas build --profile development`. Expo Go cannot load it.
+3. Install the watch app (`watch/`) on the watch, open the app, go to Watch, tap Choose watch. Garmin Connect Mobile opens, then returns through the `garminbridge-ciq` URL scheme (`app.json`).
 
-iOS suspends background apps, so push to the watch is best effort. The watch app's own polling (stage B1) stays the baseline.
+## Status
+
+The Swift file is written against the SDK headers but has not been compiled: this environment has no Xcode. Expect to fix small Swift import-name issues on the first build. The TypeScript side is covered by unit tests with a fake native module.
+
+iOS suspends background apps, so alerts are best effort. The `bluetooth-central` background mode helps while the watch link is connected; the watch app's own polling remains the baseline.

@@ -3,12 +3,13 @@
  * Connect IQ message channel is size limited. The watch app must use the same keys.
  */
 export type WatchMessage =
-  | { kind: 'alert'; title: string; body: string }
+  | { kind: 'alert'; title: string; body: string; replies?: string[] }
   | { kind: 'reply'; id: string }
   | { kind: 'script'; entityId: string };
 
 export const MAX_TITLE = 24;
 export const MAX_BODY = 120;
+export const MAX_REPLY = 20;
 
 export type WireMessage = Record<string, string>;
 
@@ -19,7 +20,12 @@ export function truncate(text: string, max: number): string {
 export function encodeWatchMessage(message: WatchMessage): WireMessage {
   switch (message.kind) {
     case 'alert':
-      return { t: 'alert', title: truncate(message.title, MAX_TITLE), body: truncate(message.body, MAX_BODY) };
+      return {
+        t: 'alert',
+        title: truncate(message.title, MAX_TITLE),
+        body: truncate(message.body, MAX_BODY),
+        ...(message.replies?.length ? { r: message.replies.map((x) => truncate(x.replaceAll('|', ' '), MAX_REPLY)).join('|') } : {}),
+      };
     case 'reply':
       return { t: 'reply', id: message.id };
     case 'script':
@@ -32,7 +38,10 @@ export function decodeWatchMessage(raw: unknown): WatchMessage | null {
   const m = raw as Record<string, unknown>;
   switch (m.t) {
     case 'alert':
-      return typeof m.title === 'string' && typeof m.body === 'string' ? { kind: 'alert', title: m.title, body: m.body } : null;
+      if (typeof m.title !== 'string' || typeof m.body !== 'string') return null;
+      return typeof m.r === 'string' && m.r !== ''
+        ? { kind: 'alert', title: m.title, body: m.body, replies: m.r.split('|') }
+        : { kind: 'alert', title: m.title, body: m.body };
     case 'reply':
       return typeof m.id === 'string' ? { kind: 'reply', id: m.id } : null;
     case 'script':

@@ -10,12 +10,32 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.jerrysmodz.garminbridge",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "LSApplicationQueriesSchemes": [
+          "gcm-ciq",
+          "shortcuts"
+        ],
+        "NSBluetoothAlwaysUsageDescription": "Garmin Bridge talks to your Garmin watch through Garmin Connect.",
+        "UIBackgroundModes": [
+          "bluetooth-central"
+        ]
       }
     },
-    "plugins": ["expo-router", "expo-status-bar", "expo-font", "expo-secure-store"],
-    "scheme": "garminbridge",
-    "experiments": { "typedRoutes": true },
-    "extra": { "router": {} }
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      "expo-secure-store"
+    ],
+    "scheme": [
+      "garminbridge",
+      "garminbridge-ciq"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {}
+    }
   }
 }

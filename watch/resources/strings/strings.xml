@@ -9,4 +9,6 @@
     <string id="TapToRun">Tap to run</string>
     <string id="Sent">Sent</string>
     <string id="Failed">Failed</string>
+    <string id="Reply">Reply</string>
+    <string id="SelectToReply">Select to reply</string>
 </strings>

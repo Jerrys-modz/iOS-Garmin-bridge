@@ -10,20 +10,22 @@ An Expo (React Native, TypeScript) iPhone app plus a Garmin Connect IQ watch app
 | `src/domain` | Pure logic: config parsing, watch message wire format, Focus commands |
 | `src/ha` | Home Assistant REST client (states, run script, set helper) |
 | `src/storage` | Settings file plus the token in the keychain |
-| `src/watch` | `WatchChannel` interface; the native Connect IQ link plugs in here |
+| `src/watch` | Watch link: channel interface, Connect IQ channel, service that forwards alerts and handles replies |
+| `modules/connectiq` | Local Expo module (Swift) around Garmin's Connect IQ iOS SDK |
 | `watch/` | Connect IQ app in Monkey C (stage B1) |
 | `docs/` | Scope, Focus sync steps, native module plan |
 
 ## Status
 
-- Phone app: settings, state list and script buttons work against Home Assistant. Typecheck, lint and 16 unit tests pass.
-- Watch app (`watch/`): written but not yet compiled or run. Nothing in the build environment had the Connect IQ SDK, so treat it as a first draft.
-- Watch link (stage B2): not built. It needs a local Expo module around Garmin's Connect IQ iOS SDK; see [docs/native-module.md](docs/native-module.md).
+- Phone app: settings, state list, script buttons, alert forwarding and reply handling. Typecheck, lint and 33 unit tests pass.
+- Watch app (`watch/`): list, glance, background refresh, alert and reply views. Written but never compiled or run (no Connect IQ SDK here); treat it as a first draft.
+- Watch link (stage B2): Swift module written against Garmin's headers, autolinks in `expo prebuild`, but never compiled (no Xcode here). See [docs/native-module.md](docs/native-module.md) and [docs/alerts.md](docs/alerts.md).
 
 ## Run
 
 ```bash
 npm install
+npm run fetch:ciq        # Garmin's SDK, needed for a device build
 npm run typecheck && npm run lint && npm test
 npx expo start            # or: npx expo run:ios
 ```

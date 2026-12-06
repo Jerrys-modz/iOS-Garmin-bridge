@@ -25,6 +25,7 @@ class BridgeApp extends Application.AppBase {
 
     function onStart(state as Dictionary or Null) as Void {
         registerBackground();
+        PhoneMessages.register();
     }
 
     function onSettingsChanged() as Void {
