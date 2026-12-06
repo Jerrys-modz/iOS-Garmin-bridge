@@ -16,7 +16,9 @@ sleep 3
 sleep 15
 import -window root /out/01-simulator-started.png
 /connectiq/bin/monkeydo /tmp/bridge.prg "$DEVICE" > /out/monkeydo.log 2>&1 &
-sleep 20
-import -window root /out/02-app-loaded.png
+for t in 10 20 30 45; do
+  sleep 10
+  import -window root -crop 446x607+0+0 +repage "/out/app-after-${t}s.png"
+done
 xwininfo -root -tree > /out/windows.txt 2>&1
 echo captured
