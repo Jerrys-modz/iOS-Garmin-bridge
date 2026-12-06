@@ -1,6 +1,0 @@
-
-Error: Illegal Access (Out of Bounds)
-Details: Could not access symbol 'Rez'
-Stack: 
-  - onUpdate() at /tmp/demo-alert-fr265/source/BridgeGlance.mc:20 0x1000082c 
-Encountered an app crash.
