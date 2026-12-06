@@ -1,4 +1,4 @@
-import { fetchStates, HaError, runScript } from '@/ha/client';
+import { fetchStates, HaError, runScript, selectOption } from '@/ha/client';
 
 const creds = { baseUrl: 'https://ha.example.com', token: 't0ken' };
 const ok = (body: unknown) => ({ ok: true, status: 200, json: async () => body }) as Response;
@@ -38,5 +38,17 @@ describe('Home Assistant client', () => {
 
   it('turns a network error into HaError', async () => {
     await expect(runScript(creds, 'script.x', async () => { throw new Error('offline'); })).rejects.toBeInstanceOf(HaError);
+  });
+
+  it('sets a helper option', async () => {
+    let url = '';
+    let body = '';
+    await selectOption(creds, 'input_select.iphone_focus', 'Sleep', async (u, init) => {
+      url = u;
+      body = String(init?.body);
+      return ok([]);
+    });
+    expect(url).toBe('https://ha.example.com/api/services/input_select/select_option');
+    expect(JSON.parse(body)).toEqual({ entity_id: 'input_select.iphone_focus', option: 'Sleep' });
   });
 });

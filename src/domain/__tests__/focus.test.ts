@@ -1,4 +1,4 @@
-import { focusCommandTitle, parseFocusCommand } from '@/domain/focus';
+import { focusCommandTitle, focusFromHelperState, focusShortcutUrl, parseFocusCommand } from '@/domain/focus';
 
 describe('focus commands', () => {
   it('round trips', () => {
@@ -9,5 +9,17 @@ describe('focus commands', () => {
     expect(parseFocusCommand('Front door')).toBeNull();
     expect(parseFocusCommand('focus:Gaming:on')).toBeNull();
     expect(parseFocusCommand('focus:Sleep:maybe')).toBeNull();
+  });
+});
+
+describe('focus helpers', () => {
+  it('builds the shortcut url', () => {
+    expect(focusShortcutUrl('Do Not Disturb', true)).toBe('shortcuts://run-shortcut?name=Focus%20Do%20Not%20Disturb%20on');
+    expect(focusShortcutUrl('Sleep', false)).toBe('shortcuts://run-shortcut?name=Focus%20Sleep%20off');
+  });
+  it('reads the helper state', () => {
+    expect(focusFromHelperState('Work')).toBe('Work');
+    expect(focusFromHelperState('Off')).toBe('Off');
+    expect(focusFromHelperState('unavailable')).toBe('Off');
   });
 });

@@ -20,3 +20,16 @@ export function parseFocusCommand(title: string): { mode: FocusMode; on: boolean
 export function focusCommandTitle(mode: FocusMode, on: boolean): string {
   return `focus:${mode}:${on ? 'on' : 'off'}`;
 }
+
+/**
+ * URL that runs the person's Shortcut for a Focus. The Shortcuts are named `Focus <mode> on` and
+ * `Focus <mode> off` (docs/focus-sync.md); iOS opens the Shortcuts app to run one.
+ */
+export function focusShortcutUrl(mode: FocusMode, on: boolean): string {
+  return `shortcuts://run-shortcut?name=${encodeURIComponent(`Focus ${mode} ${on ? 'on' : 'off'}`)}`;
+}
+
+/** The helper's option for a Focus, or Off for anything the app does not know. */
+export function focusFromHelperState(state: string): FocusMode | typeof FOCUS_OFF {
+  return FOCUS_MODES.find((m) => m === state) ?? FOCUS_OFF;
+}
