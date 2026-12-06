@@ -4,39 +4,18 @@ Connecting to device...
 Device Version 0.1.0
 Device id 1 name "A garmin device"
 Shell Version 0.1.0
-:>Type "help command" for detailed help:
+:>ciq
+	Connect to Connect IQ Simulator
+:>push
+	Copies a file from the pc to the device.
+Usage: push <src_path> <dst_path>
+	 src_path: Path to the file on the pc to copy
+	 dst_path: Path to copy the file to on the device
+	 Note: dst_path is optional.  If not specified the src
+	       file will be copied to the root directory of the
+	       device with the same filename as the src file.
+	       If a directory is specified for the dst_path the
+	       file will be copied to that directory with the
+	       same name as the source file.
 
-CACHE_report
-ciq
-fit_parse
-help
-NFM_append_rec
-NFM_clear
-NFM_deinit
-NFM_delete
-NFM_delete_hndl
-NFM_delete_rec
-NFM_dump_tag
-NFM_flush
-NFM_is_rgn_full
-NFM_load_ufs
-NFM_open
-NFM_read
-NFM_read_rec
-NFM_read_simple
-NFM_replace
-NFM_report
-NFM_status
-NFM_status_hndl
-NFM_status_tag
-NFM_truncate
-NFM_write
-NFM_write_rec
-NFM_write_simple
-pull
-push
-show_shell_sections
-uptime
-
-:>Command "device" not found, type "help" for list of commands, type "help command" for detailed information about a single command
-:>
+:>[1][0]shellConnected 
