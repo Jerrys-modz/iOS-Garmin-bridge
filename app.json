@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Garmin Bridge",
+    "slug": "ios-garmin-bridge",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.jerrysmodz.garminbridge",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": ["expo-router", "expo-status-bar", "expo-font", "expo-secure-store"],
+    "scheme": "garminbridge",
+    "experiments": { "typedRoutes": true },
+    "extra": { "router": {} }
+  }
+}

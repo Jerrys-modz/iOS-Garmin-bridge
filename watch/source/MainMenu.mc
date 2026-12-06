@@ -1,0 +1,35 @@
+import Toybox.Application;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+// Builds the main list: one row per entity (with its state as the sub label),
+// then one row per script (tap to run).
+module MainMenu {
+    function build() as WatchUi.Menu2 {
+        var menu = new WatchUi.Menu2({ :title => WatchUi.loadResource(Rez.Strings.AppName) });
+
+        if (!HaConfig.isConfigured()) {
+            menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.NotConfigured), null, "none", null));
+            return menu;
+        }
+
+        var cached = Application.Storage.getValue(STORE_STATES);
+        var ids = HaConfig.entityIds();
+        for (var i = 0; i < ids.size(); i += 1) {
+            var label = ids[i];
+            var sub = "...";
+            if (cached instanceof Dictionary && cached[ids[i]] instanceof Dictionary) {
+                label = cached[ids[i]]["n"];
+                sub = cached[ids[i]]["s"];
+            }
+            menu.addItem(new WatchUi.MenuItem(label, sub, "e:" + ids[i], null));
+        }
+
+        var scripts = HaConfig.scriptIds();
+        var tap = WatchUi.loadResource(Rez.Strings.TapToRun);
+        for (var i = 0; i < scripts.size(); i += 1) {
+            menu.addItem(new WatchUi.MenuItem(scripts[i], tap, "s:" + scripts[i], null));
+        }
+        return menu;
+    }
+}

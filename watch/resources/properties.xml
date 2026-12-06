@@ -1,0 +1,8 @@
+<resources>
+    <properties>
+        <property id="haUrl" type="string"></property>
+        <property id="haToken" type="string"></property>
+        <property id="entities" type="string">lock.front_door,alarm_control_panel.home</property>
+        <property id="scripts" type="string"></property>
+    </properties>
+</resources>
