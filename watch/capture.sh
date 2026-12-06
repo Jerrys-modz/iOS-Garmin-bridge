@@ -111,8 +111,12 @@ run_variant() {
   echo "main window: ${W:-none}" >> /out/focus.txt
   [ -n "${W:-}" ] && xdotool windowfocus "$W"
   xdotool mousemove 220 300; sleep 1
-  xdotool key Return; sleep 4
-  shot "$device-0-launched"
+  xdotool mousemove 73 12 click 1; sleep 1
+  xdotool mousemove 140 533; sleep 2
+  shot "$device-0-glance-mode-menu"
+  xdotool mousemove 330 533; sleep 2
+  shot "$device-0-glance-mode-sub"
+  xdotool key Escape Escape
   case "$variant" in
     glance)
       shot "$device-0-glance" ;;
