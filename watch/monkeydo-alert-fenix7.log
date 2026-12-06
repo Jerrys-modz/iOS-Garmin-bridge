@@ -1,11 +1,11 @@
 
 Error: Illegal Access (Out of Bounds)
-Details: Failed invoking <symbol>
+Details: Class not available to 'Background'
 Stack: 
-  - onStart() at /tmp/demo-alert-fenix7/source/BridgeApp.mc:28 0x100003ea 
+  - onStart() at /tmp/demo-alert-fenix7/source/BridgeApp.mc:29 0x100003f1 
 
 Error: Illegal Access (Out of Bounds)
-Details: Failed invoking <symbol>
+Details: Class not available to 'Glance'
 Stack: 
-  - onStart() at /tmp/demo-alert-fenix7/source/BridgeApp.mc:28 0x100003ea 
+  - onStart() at /tmp/demo-alert-fenix7/source/BridgeApp.mc:29 0x100003f1 
 Encountered an app crash.
