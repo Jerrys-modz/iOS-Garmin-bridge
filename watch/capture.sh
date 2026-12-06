@@ -41,8 +41,12 @@ class DemoMessage {
     function initialize(d as Dictionary) { data = d; }
 }
 
-module DemoSeed {
-    var timer as Timer.Timer or Null;
+class DemoSeed {
+    private var _timer as Timer.Timer or Null;
+
+    function initialize() {
+        _timer = null;
+    }
 
     function run() as Void {
         Application.Storage.setValue("states", {
@@ -52,8 +56,8 @@ module DemoSeed {
         });
         Application.Storage.setValue("updated", Time.now().value());
         if ($alert) {
-            timer = new Timer.Timer();
-            timer.start(new Method(DemoSeed, :alert), 2000, false);
+            _timer = new Timer.Timer();
+            _timer.start(method(:alert), 2000, false);
         }
     }
 
@@ -64,7 +68,8 @@ module DemoSeed {
     }
 }
 MC
-  sed -i 's/^    function onStart(state as Dictionary or Null) as Void {/&\n        DemoSeed.run();/' "$dir/source/BridgeApp.mc"
+  sed -i 's/^    private var _delegate as MainDelegate or Null;/&\n    private var _demo as DemoSeed or Null;/' "$dir/source/BridgeApp.mc"
+  sed -i 's/^    function onStart(state as Dictionary or Null) as Void {/&\n        _demo = new DemoSeed();\n        _demo.run();/' "$dir/source/BridgeApp.mc"
   sed -i 's/^import Toybox.Application;/&\nimport Toybox.Communications;/' "$dir/source/BridgeApp.mc"
   (cd "$dir" && monkeyc -f monkey.jungle -d "$device" -o bin/app.prg -y /tmp/key.der) || return 1
 }
