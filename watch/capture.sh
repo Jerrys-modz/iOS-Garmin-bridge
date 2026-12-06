@@ -78,6 +78,9 @@ MC
   sed -i 's/^        registerBackground();/&\n        DemoStates.seed();/' "$dir/source/BridgeApp.mc"
   sed -i 's/^        PhoneMessages.register();/&\n        _demo = new DemoSeed();\n        _demo.run();/' "$dir/source/BridgeApp.mc"
   sed -i 's/^import Toybox.Application;/&\nimport Toybox.Communications;/' "$dir/source/BridgeApp.mc"
+  # No network in the demo: keep the sample states instead of fetching them.
+  sed -i 's/^    function refresh() as Void {/&\n        return;/' "$dir/source/MainDelegate.mc"
+  sed -i 's/^        _delegate.refresh();//' "$dir/source/BridgeApp.mc"
   (cd "$dir" && monkeyc -f monkey.jungle -d "$device" -o bin/app.prg -y /tmp/key.der) || return 1
 }
 
@@ -93,7 +96,9 @@ run_variant() {
   (cd "$dir" && monkeydo bin/app.prg "$device" > "/out/monkeydo-$variant-$device.log" 2>&1 &)
   sleep 12
   shot "$device-0-glance"
-  xdotool key Return; sleep 4
+  xdotool mousemove 220 300; sleep 1
+  xdotool key --delay 300 Return; sleep 4
+  shot "$device-0b-after-select"
   if [ "$variant" = menu ]; then
     shot "$device-1-menu"
     xdotool key Down Down; sleep 2; shot "$device-2-menu-scrolled"
