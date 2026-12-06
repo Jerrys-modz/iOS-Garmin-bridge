@@ -31,10 +31,9 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL https://developer.garmin.com/downloads/connect-iq/sdks/sdks.json -o sdks.json
-          cat sdks.json | head -c 600
-          url=$(jq -r 'to_entries | sort_by(.value.version // .key) | last | .value.linux // .value.url // empty' sdks.json || true)
+          file=$(jq -r 'last.linux' sdks.json)
+          url="https://developer.garmin.com/downloads/connect-iq/sdks/$file"
           echo "sdk url: $url"
-          test -n "$url"
           curl -fsSL "$url" -o sdk.zip
           mkdir -p "$HOME/ciq" && unzip -q sdk.zip -d "$HOME/ciq"
           echo "CIQ_SDK=$(dirname "$(find "$HOME/ciq" -name monkeyc -path '*bin*' | head -1)")" >> "$GITHUB_ENV"
