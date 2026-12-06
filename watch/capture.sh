@@ -18,15 +18,7 @@ sleep 3
 simulator > /out/simulator.log 2>&1 &
 sleep 8
 import -window root /out/01-simulator-started.png
-ps aux > /out/ps-before.txt
-(timeout 60 bash -x /connectiq/bin/monkeydo /tmp/bridge.prg "$DEVICE" > /out/monkeydo.log 2>&1; echo "monkeydo exit $?" >> /out/monkeydo.log) &
-for t in 1 2 3 4 5 6; do
-  sleep 10
-  xdotool mousemove $((150 + t * 20)) $((250 + t * 10)) 2>/dev/null
-  import -window root -crop 446x607+0+0 +repage "/out/app-$t.png"
-done
 # Baseline: does a trivial test app run through the image's own path?
-pkill -f MonkeyDoDeux; sleep 2
 mkdir -p /tmp/hello/source /tmp/hello/resources/drawables /tmp/hello/resources/strings
 cp /app/resources/drawables/* /tmp/hello/resources/drawables/ 2>/dev/null
 cat > /tmp/hello/manifest.xml <<'XML'
@@ -55,6 +47,15 @@ function passes(logger as Test.Logger) as Boolean { return true; }
 MC
 (cd /tmp/hello && /connectiq/bin/monkeyc -f monkey.jungle -o /tmp/hello.prg -y /tmp/key.der -d fenix7 -t > /out/hello-compile.txt 2>&1)
 timeout 60 /connectiq/bin/monkeydo /tmp/hello.prg fenix7 -t > /out/hello-test.txt 2>&1; echo "exit $?" >> /out/hello-test.txt
+import -window root -crop 446x607+0+0 +repage /out/after-hello.png
+pkill -f MonkeyDoDeux; sleep 2
+ps aux > /out/ps-before.txt
+(timeout 60 bash -x /connectiq/bin/monkeydo /tmp/bridge.prg "$DEVICE" > /out/monkeydo.log 2>&1; echo "monkeydo exit $?" >> /out/monkeydo.log) &
+for t in 1 2 3 4 5 6; do
+  sleep 10
+  xdotool mousemove $((150 + t * 20)) $((250 + t * 10)) 2>/dev/null
+  import -window root -crop 446x607+0+0 +repage "/out/app-$t.png"
+done
 /connectiq/bin/monkeyc -f monkey.jungle -o /tmp/test.prg -y /tmp/key.der -d "$DEVICE" -t 2>&1 | tail -5 > /out/test-compile.txt
 timeout 90 /connectiq/bin/monkeydo /tmp/test.prg "$DEVICE" -t > /out/monkeydo-test.log 2>&1; echo "exit $?" >> /out/monkeydo-test.log
 import -window root -crop 446x607+0+0 +repage /out/after-test.png
