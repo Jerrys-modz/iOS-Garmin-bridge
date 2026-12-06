@@ -34,6 +34,7 @@ import Toybox.Application;
 import Toybox.Communications;
 import Toybox.Lang;
 import Toybox.Timer;
+import Toybox.System;
 import Toybox.Time;
 
 class DemoMessage {
@@ -61,6 +62,7 @@ class DemoSeed {
     }
 
     function run() as Void {
+        System.println("demo seed run alert=$alert");
         if ($alert) {
             _timer = new Timer.Timer();
             _timer.start(method(:alert), 2000, false);
@@ -68,6 +70,7 @@ class DemoSeed {
     }
 
     function alert() as Void {
+        System.println("demo alert fired");
         PhoneMessages.onMessage(new DemoMessage({
             "t" => "alert", "title" => "Front door", "body" => "Someone is at the front door.", "r" => "On my way|Leave it|Call me"
         }) as Communications.PhoneAppMessage);
@@ -85,6 +88,8 @@ MC
   # without one; the glance variant keeps it.
   [ "$variant" = glance ] || sed -i 's/return \[new BridgeGlance()\];/return null;/' "$dir/source/BridgeApp.mc"
   sed -i 's/^    private function registerBackground() as Void {/&\n        return;/' "$dir/source/BridgeApp.mc"
+  sed -i 's/^import Toybox.Application;/&\nimport Toybox.System;/' "$dir/source/MainMenu.mc"
+  sed -i 's/^        return menu;/        System.println("menu built, entities=" + HaConfig.entityIds().size() + " scripts=" + HaConfig.scriptIds().size() + " configured=" + HaConfig.isConfigured());\n        return menu;/' "$dir/source/MainMenu.mc"
   (cd "$dir" && monkeyc -f monkey.jungle -d "$device" -o bin/app.prg -y /tmp/key.der) || return 1
 }
 
