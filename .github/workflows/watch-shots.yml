@@ -1,26 +1,31 @@
 name: Watch screenshots
 
+# Runs the watch app in the Connect IQ simulator on a virtual display and uploads screenshots.
 on:
   pull_request:
-    paths: [".github/workflows/watch-shots.yml"]
+    paths: ['watch/**', '.github/workflows/watch-shots.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  explore:
+  shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Look inside the image
+
+      - name: Run the simulator and capture
         run: |
-          docker run --rm --entrypoint bash ghcr.io/matco/connectiq-tester:latest -c '
-            which Xvfb xvfb-run xdotool import scrot xwd ffmpeg connectiq monkeydo shell 2>&1
-            ls /opt /root 2>/dev/null | head -30
-            find / -maxdepth 4 \( -name "connectiq" -o -name monkeydo -o -name simulator \) 2>/dev/null | head
-            cat /entrypoint* /*.sh 2>/dev/null | head -60
-            docker-entrypoint 2>/dev/null; echo done'
+          mkdir -p out
+          docker run --rm --entrypoint bash -v "$PWD/watch:/app" -v "$PWD/out:/out" -w /app \
+            ghcr.io/matco/connectiq-tester:latest /app/capture.sh
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: watch-screenshots
+          path: out/

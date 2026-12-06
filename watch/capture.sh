@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Runs inside the connectiq-tester image: compile, boot the simulator on a virtual display, load the
+# app and take screenshots of the whole display into /out.
+set -uo pipefail
+DEVICE="${DEVICE:-fenix7}"
+
+apt-get update -qq >/dev/null && apt-get install -y -qq imagemagick xdotool x11-utils >/dev/null 2>&1
+openssl genrsa -out /tmp/key.pem 2048 2>/dev/null
+openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/key.pem -out /tmp/key.der -nocrypt
+/connectiq/bin/monkeyc -f monkey.jungle -o /tmp/bridge.prg -y /tmp/key.der -d "$DEVICE" -w || exit 1
+
+export DISPLAY=:99
+Xvfb :99 -screen 0 1280x1024x24 &
+sleep 3
+/connectiq/bin/connectiq > /out/simulator.log 2>&1 &
+sleep 15
+import -window root /out/01-simulator-started.png
+/connectiq/bin/monkeydo /tmp/bridge.prg "$DEVICE" > /out/monkeydo.log 2>&1 &
+sleep 20
+import -window root /out/02-app-loaded.png
+xwininfo -root -tree > /out/windows.txt 2>&1
+echo captured
