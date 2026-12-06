@@ -4,18 +4,4 @@ Connecting to device...
 Device Version 0.1.0
 Device id 1 name "A garmin device"
 Shell Version 0.1.0
-:>ciq
-	Connect to Connect IQ Simulator
-:>push
-	Copies a file from the pc to the device.
-Usage: push <src_path> <dst_path>
-	 src_path: Path to the file on the pc to copy
-	 dst_path: Path to copy the file to on the device
-	 Note: dst_path is optional.  If not specified the src
-	       file will be copied to the root directory of the
-	       device with the same filename as the src file.
-	       If a directory is specified for the dst_path the
-	       file will be copied to that directory with the
-	       same name as the source file.
-
 :>[1][0]shellConnected 
