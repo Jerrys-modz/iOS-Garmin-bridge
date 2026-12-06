@@ -9,11 +9,14 @@ openssl genrsa -out /tmp/key.pem 2048 2>/dev/null
 openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/key.pem -out /tmp/key.der -nocrypt
 /connectiq/bin/monkeyc -f monkey.jungle -o /tmp/bridge.prg -y /tmp/key.der -d "$DEVICE" -w || exit 1
 
+cat /connectiq/bin/monkeydo > /out/monkeydo-script.txt
+ls /usr/local/bin / > /out/ls.txt 2>&1
+cat /usr/local/bin/* 2>/dev/null | head -80 > /out/entrypoint.txt
 export DISPLAY=:99
 Xvfb :99 -screen 0 1280x1024x24 &
 sleep 3
 /connectiq/bin/connectiq > /out/simulator.log 2>&1 &
-sleep 15
+sleep 40
 import -window root /out/01-simulator-started.png
 ps aux > /out/ps-before.txt
 (timeout 60 /connectiq/bin/monkeydo /tmp/bridge.prg "$DEVICE" > /out/monkeydo.log 2>&1; echo "monkeydo exit $?" >> /out/monkeydo.log) &

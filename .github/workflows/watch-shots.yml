@@ -19,6 +19,8 @@ jobs:
       - name: Run the simulator and capture
         run: |
           mkdir -p out
+          docker pull -q ghcr.io/matco/connectiq-tester:latest
+          docker inspect ghcr.io/matco/connectiq-tester:latest --format '{{json .Config.Entrypoint}} {{json .Config.Cmd}} {{json .Config.Env}}' | tee out/image.txt
           docker run --rm --entrypoint bash -v "$PWD/watch:/app" -v "$PWD/out:/out" -w /app \
             ghcr.io/matco/connectiq-tester:latest /app/capture.sh
 
