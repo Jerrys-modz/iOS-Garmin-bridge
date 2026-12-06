@@ -1,6 +1,8 @@
 name: Watch screenshots
 
 on:
+  pull_request:
+    paths: [".github/workflows/watch-shots.yml"]
   workflow_dispatch:
 
 permissions:
