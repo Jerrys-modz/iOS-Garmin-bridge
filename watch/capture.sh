@@ -81,6 +81,7 @@ MC
   # No network in the demo: keep the sample states instead of fetching them.
   sed -i 's/^    function refresh() as Void {/&\n        return;/' "$dir/source/MainDelegate.mc"
   sed -i 's/^        _delegate.refresh();//' "$dir/source/BridgeApp.mc"
+  sed -i 's/^    private function registerBackground() as Void {/&\n        return;/' "$dir/source/BridgeApp.mc"
   (cd "$dir" && monkeyc -f monkey.jungle -d "$device" -o bin/app.prg -y /tmp/key.der) || return 1
 }
 
@@ -97,8 +98,9 @@ run_variant() {
   sleep 12
   shot "$device-0-glance"
   xdotool mousemove 220 300; sleep 1
-  xdotool key --delay 300 Return; sleep 4
-  shot "$device-0b-after-select"
+  xdotool key Return; sleep 3; shot "$device-0b-return"
+  xdotool key KP_Enter; sleep 3; shot "$device-0c-kpenter"
+  xdotool key space; sleep 3; shot "$device-0d-space"
   if [ "$variant" = menu ]; then
     shot "$device-1-menu"
     xdotool key Down Down; sleep 2; shot "$device-2-menu-scrolled"
