@@ -21,4 +21,4 @@
 + RUN_NATIVE_PAIRING_FLAG=
 + '[' '!' -z '' ']'
 + java -classpath /connectiq/bin/monkeybrains.jar com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux -f /tmp/bridge.prg -d fenix7 -s /connectiq/bin/shell
-monkeydo exit 143
+monkeydo exit 124
