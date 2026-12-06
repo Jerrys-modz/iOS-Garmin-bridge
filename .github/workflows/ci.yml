@@ -1,6 +1,7 @@
 name: CI
 
-# Fast checks that need no device and no macOS runner: type check, lint, unit tests and an Expo dependency check.
+# Fast checks that need no device and no macOS runner: type check, lint, unit tests and an Expo
+# dependency check. The iOS build (Swift module included) is covered by screenshots.yml.
 on:
   pull_request:
   push:

@@ -32,6 +32,12 @@ npx expo start            # or: npx expo run:ios
 
 The watch app is built with the Connect IQ SDK (VS Code Monkey C extension): open `watch/`, run "Monkey C: Build for Device" or sideload the `.prg`. Set the Home Assistant address (https only), token, entities and scripts in Garmin Connect Mobile.
 
+## CI
+
+- `ci.yml`: typecheck, lint, unit tests and `expo-doctor` on every pull request and push to main.
+- `screenshots.yml`: builds the app for the iOS simulator on a macOS runner (this is the first place the Swift module is compiled) and screenshots four screens in light and dark. A `demo-mode` file in the app's documents folder fills the screens with sample values (`src/demo.ts`), since the simulator has no Home Assistant or watch. Runs on pull requests that touch the app, the native module or the workflow, and by hand.
+- `eas-build.yml`: manual EAS cloud build (needs the `EXPO_TOKEN` secret and a linked EAS project).
+
 ## Limits
 
 No interception of stock iOS notifications, no silent iMessage sends, and nothing works without Garmin Connect Mobile on the phone. See the scope for the full list.

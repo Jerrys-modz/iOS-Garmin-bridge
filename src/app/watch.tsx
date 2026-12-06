@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ScrollView } from 'react-native';
+import { demoChannel, readDemoMode } from '@/demo';
 import { getWatchChannel } from '@/watch';
 import { type WatchStatus } from '@/watch/channel';
 import { Body, Button, Card, Heading } from '@/ui/components';
 
 export default function Watch() {
-  const channel = getWatchChannel();
+  const channel = readDemoMode() !== null ? demoChannel : getWatchChannel();
   const [status, setStatus] = useState<WatchStatus | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 

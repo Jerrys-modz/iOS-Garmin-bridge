@@ -1,6 +1,7 @@
 import { File, Paths } from 'expo-file-system';
 import * as SecureStore from 'expo-secure-store';
 import { useSyncExternalStore } from 'react';
+import { DEMO_CONFIG, DEMO_TOKEN, readDemoMode } from '@/demo';
 import { EMPTY_CONFIG, normalizeBaseUrl, type BridgeConfig } from '@/domain/config';
 
 // Non-secret settings live in one JSON file; the long-lived token lives in the keychain.
@@ -24,6 +25,10 @@ function emit(next: State) {
 export async function loadConfig(): Promise<void> {
   if (loaded) return;
   loaded = true;
+  if (readDemoMode() !== null) {
+    emit({ config: DEMO_CONFIG, token: DEMO_TOKEN });
+    return;
+  }
   let config = EMPTY_CONFIG;
   try {
     const f = file();
@@ -45,6 +50,7 @@ export async function loadConfig(): Promise<void> {
 }
 
 export async function saveConfig(config: BridgeConfig, token: string): Promise<void> {
+  if (readDemoMode() !== null) return; // demo mode never stores anything
   const clean = { ...config, baseUrl: normalizeBaseUrl(config.baseUrl) };
   const f = file();
   if (!f.exists) f.create();

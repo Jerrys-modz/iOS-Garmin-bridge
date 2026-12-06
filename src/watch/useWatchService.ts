@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Linking } from 'react-native';
+import { readDemoMode } from '@/demo';
 import { isConfigured } from '@/domain/config';
 import { useConfig } from '@/storage/useConfig';
 import { getWatchChannel } from '@/watch';
@@ -21,7 +22,8 @@ export function useWatchService() {
   }, []);
 
   useEffect(() => {
-    if (!ready) return;
+    // Demo mode (CI screenshots) has no Home Assistant to listen to.
+    if (!ready || readDemoMode() !== null) return;
     return startWatchService({
       channel: getWatchChannel(),
       creds: { baseUrl: config.baseUrl, token },

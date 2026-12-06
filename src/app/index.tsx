@@ -1,6 +1,7 @@
 import { Link } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
+import { DEMO_STATES, readDemoMode } from '@/demo';
 import { isConfigured } from '@/domain/config';
 import { fetchStates, runScript, type EntityState } from '@/ha/client';
 import { useConfig } from '@/storage/useConfig';
@@ -8,23 +9,24 @@ import { Body, Button, Card, Heading } from '@/ui/components';
 
 export default function Home() {
   const { config, token } = useConfig();
-  const [states, setStates] = useState<EntityState[]>([]);
+  const demo = readDemoMode() !== null;
+  const [states, setStates] = useState<EntityState[]>(demo ? DEMO_STATES : []);
   const [message, setMessage] = useState<string | null>(null);
   const ready = isConfigured(config, token);
 
   const refresh = useCallback(async () => {
-    if (!ready) return;
+    if (!ready || demo) return;
     try {
       setStates(await fetchStates({ baseUrl: config.baseUrl, token }, config));
       setMessage(null);
     } catch (e) {
       setMessage(e instanceof Error ? e.message : 'Something went wrong');
     }
-  }, [ready, config, token]);
+  }, [ready, demo, config, token]);
 
   // Load once the settings are ready; the Refresh button calls `refresh` again.
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || demo) return;
     let cancelled = false;
     fetchStates({ baseUrl: config.baseUrl, token }, config)
       .then((next) => {
@@ -36,7 +38,7 @@ export default function Home() {
     return () => {
       cancelled = true;
     };
-  }, [ready, config, token]);
+  }, [ready, demo, config, token]);
 
   const run = async (script: string) => {
     try {
