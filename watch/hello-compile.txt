@@ -1,1 +1,1 @@
-ERROR: fenix7: /tmp/hello/source/HelloApp.mc:7: Cannot override '$.Toybox.Application.AppBase.getInitialView' with a different return type.
+BUILD SUCCESSFUL
