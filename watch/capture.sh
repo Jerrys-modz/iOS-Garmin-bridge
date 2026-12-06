@@ -26,4 +26,8 @@ ps aux > /out/ps-after.txt
 cp /root/.Garmin/ConnectIQ/*.log /out/ 2>/dev/null; ls -la /root/.Garmin/ConnectIQ > /out/garmin-dir.txt 2>&1
 import -window root -crop 446x607+0+0 +repage /out/app.png
 xwininfo -root -tree > /out/windows.txt 2>&1
+pkill -f MonkeyDoDeux; sleep 2
+/connectiq/bin/monkeyc -f monkey.jungle -o /tmp/test.prg -y /tmp/key.der -d "$DEVICE" -t -l 3 2>&1 | tail -5 > /out/test-compile.txt
+timeout 90 /connectiq/bin/monkeydo /tmp/test.prg "$DEVICE" -t > /out/monkeydo-test.log 2>&1; echo "exit $?" >> /out/monkeydo-test.log
+import -window root -crop 446x607+0+0 +repage /out/after-test.png
 echo captured
