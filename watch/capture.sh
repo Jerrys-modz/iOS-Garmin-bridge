@@ -71,6 +71,7 @@ class DemoSeed {
 
     function alert() as Void {
         System.println("demo alert fired");
+        System.println("data ok");
         PhoneMessages.onMessage(new DemoMessage({
             "t" => "alert", "title" => "Front door", "body" => "Someone is at the front door.", "r" => "On my way|Leave it|Call me"
         }) as Communications.PhoneAppMessage);
@@ -84,6 +85,7 @@ MC
   # No network in the demo: keep the sample states instead of fetching them.
   sed -i 's/^    function refresh() as Void {/&\n        return;/' "$dir/source/MainDelegate.mc"
   sed -i 's/^        _delegate.refresh();//' "$dir/source/BridgeApp.mc"
+  sed -i 's/^    function onTemporalEvent() as Void {/&\n        return;/' "$dir/source/BackgroundService.mc"
   sed -i 's/^import Toybox.Application;/&\nimport Toybox.System;/' "$dir/source/MainMenu.mc"
   sed -i 's/^        return menu;/        System.println("menu built, entities=" + HaConfig.entityIds().size() + " scripts=" + HaConfig.scriptIds().size() + " configured=" + HaConfig.isConfigured());\n        return menu;/' "$dir/source/MainMenu.mc"
   (cd "$dir" && monkeyc -f monkey.jungle -d "$device" -o bin/app.prg -y /tmp/key.der) || return 1
@@ -112,7 +114,12 @@ run_variant() {
     xdotool mousemove 73 12 click 1; sleep 1
     xdotool mousemove 140 533; sleep 1
     xdotool mousemove 330 533; sleep 1
-    xdotool mousemove 380 533 click 1; sleep 6
+    xdotool mousemove 380 533 click 1
+    if [ "$variant" = alert ]; then
+      for t in 1 2 3 4 5 6 7 8; do sleep 1; shot "$device-t$t"; done
+    else
+      sleep 6
+    fi
   fi
   case "$variant" in
     glance)
