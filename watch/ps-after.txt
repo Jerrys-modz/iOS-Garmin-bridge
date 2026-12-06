@@ -1,10 +1,9 @@
 USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
-root           1  0.0  0.0   4372  3348 ?        Ss   21:38   0:00 bash /app/capture.sh
-root         936  0.2  0.4 220224 74288 ?        S    21:38   0:00 Xvfb :99 -screen 0 1280x1024x24
-root         940  1.0  0.8 1777136 138600 ?      Sl   21:38   0:00 simulator
-root         977  0.0  0.0   4372  1632 ?        S    21:38   0:00 bash /app/capture.sh
-root         979  0.0  0.0   2808  1672 ?        S    21:38   0:00 timeout 60 bash -x /connectiq/bin/monkeydo /tmp/bridge.prg fenix7
-root         980  0.0  0.0   4372  3320 ?        S    21:38   0:00 bash -x /connectiq/bin/monkeydo /tmp/bridge.prg fenix7
-root         987  0.9  0.3 7215424 57008 ?       Sl   21:38   0:00 java -classpath /connectiq/bin/monkeybrains.jar com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux -f /tmp/bridge.prg -d fenix7 -s /connectiq/bin/shell
-root        1017  0.0  0.0  88036  3264 ?        Sl   21:39   0:00 /connectiq/bin/shell --transport=tcp --transport_args=127.0.0.1:1234
-root        1028  0.0  0.0   7080  3100 ?        R    21:39   0:00 ps aux
+root           1  0.0  0.0   4372  3264 ?        Ss   22:21   0:00 bash /app/capture.sh
+root          45  0.2  0.4 220224 75196 ?        S    22:21   0:00 Xvfb :99 -screen 0 1280x1024x24 -fbdir /tmp/fb
+root          49  1.6  0.8 1776932 139364 ?      Sl   22:21   0:00 simulator
+root          83  0.0  0.0   2808  1672 ?        S    22:21   0:00 timeout 60 bash -x /connectiq/bin/monkeydo /tmp/bridge.prg fenix7
+root          85  0.0  0.0   4372  3316 ?        S    22:21   0:00 bash -x /connectiq/bin/monkeydo /tmp/bridge.prg fenix7
+root          92  0.8  0.3 7281096 57408 ?       Sl   22:21   0:00 java -classpath /connectiq/bin/monkeybrains.jar com.garmin.monkeybrains.monkeydodeux.MonkeyDoDeux -f /tmp/bridge.prg -d fenix7 -s /connectiq/bin/shell
+root         123  0.0  0.0  88036  3248 ?        Sl   22:21   0:00 /connectiq/bin/shell --transport=tcp --transport_args=127.0.0.1:1234
+root         138  0.0  0.0   7080  3192 ?        R    22:22   0:00 ps aux
