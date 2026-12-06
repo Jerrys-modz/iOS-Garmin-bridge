@@ -1,0 +1,5 @@
+ERROR: fenix7: /app/source/MainMenu.mc:34,12: Passing 'PolyType<$.Toybox.Graphics.BitmapReference or $.Toybox.Graphics.FontReference or $.Toybox.Lang.Array or $.Toybox.Lang.Dictionary or $.Toybox.Lang.String or $.Toybox.WatchUi.AnimationResource or $.Toybox.WatchUi.BitmapResource or $.Toybox.WatchUi.FontResource>' as parameter 2 of poly type 'PolyType<Null or $.Toybox.Lang.ResourceId or $.Toybox.Lang.String>'.
+ERROR: fenix7: /app/source/PhoneMessages.mc:16,8: Passing 'Any' as parameter 1 of poly type 'PolyType<Null or $.Toybox.Lang.Object>'.
+ERROR: fenix7: /app/source/PhoneMessages.mc:23,12: Passing 'Any' as parameter 1 of type '$.Toybox.Lang.String'.
+ERROR: fenix7: /app/source/PhoneMessages.mc:25,8: Passing 'Any' as parameter 1 of type '$.Toybox.Lang.String'.
+ERROR: fenix7: /app/source/PhoneMessages.mc:25,8: Passing 'Any' as parameter 2 of type '$.Toybox.Lang.String'.

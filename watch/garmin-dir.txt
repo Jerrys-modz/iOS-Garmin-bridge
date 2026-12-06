@@ -1,6 +1,6 @@
-total 120
-drwxr-xr-x   1 root root  4096 Dec  6 21:31 .
+total 116
+drwxr-xr-x   1 root root  4096 Dec  6 21:33 .
 drwxr-xr-x   1 root root  4096 Nov 19 21:15 ..
 drwxr-xr-x 182 root root  4096 Nov 19 20:21 Devices
 drwxr-xr-x   2 root root 98304 Nov 19 20:31 Fonts
--rw-r--r--   1 root root   131 Dec  6 21:31 simulator.ini
+-rw-r--r--   1 root root   131 Dec  6 21:33 simulator.ini
