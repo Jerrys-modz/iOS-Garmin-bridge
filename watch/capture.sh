@@ -98,9 +98,9 @@ run_variant() {
   sleep 12
   shot "$device-0-glance"
   xdotool mousemove 220 300; sleep 1
-  xdotool key Return; sleep 3; shot "$device-0b-return"
-  xdotool key KP_Enter; sleep 3; shot "$device-0c-kpenter"
-  xdotool key space; sleep 3; shot "$device-0d-space"
+  xdotool mousemove 208 300 click 1; sleep 3; shot "$device-0b-click-screen"
+  xdotool mousemove 386 205 click 1; sleep 3; shot "$device-0c-click-start"
+  xdotool mousemove 346 198 click 1; sleep 3; shot "$device-0d-click-label"
   if [ "$variant" = menu ]; then
     shot "$device-1-menu"
     xdotool key Down Down; sleep 2; shot "$device-2-menu-scrolled"
