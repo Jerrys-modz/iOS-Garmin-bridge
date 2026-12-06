@@ -19,8 +19,6 @@ jobs:
       - name: Run the simulator and capture
         run: |
           mkdir -p out
-          docker pull -q ghcr.io/matco/connectiq-tester:latest
-          docker inspect ghcr.io/matco/connectiq-tester:latest --format '{{json .Config.Entrypoint}} {{json .Config.Cmd}} {{json .Config.Env}}' | tee out/image.txt
           docker run --rm --entrypoint bash -v "$PWD/watch:/app" -v "$PWD/out:/out" -w /app \
             ghcr.io/matco/connectiq-tester:latest /app/capture.sh
 
@@ -28,7 +26,12 @@ jobs:
         if: always()
         run: |
           sudo apt-get install -y -qq imagemagick >/dev/null
-          for f in out/*.xwd; do [ -e "$f" ] || continue; convert "xwd:$f" -crop 446x607+0+0 +repage "${f%.xwd}.png" && rm "$f"; done
+          for f in out/*.xwd; do
+            [ -e "$f" ] || continue
+            dev=$(basename "$f"); dev=${dev%%-*}
+            geom=$(cat "out/$dev.geom" 2>/dev/null || echo 446x607)
+            convert "xwd:$f" -crop "${geom}+0+0" +repage "${f%.xwd}.png" && rm "$f"
+          done
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -48,47 +51,12 @@ jobs:
           git fetch origin ci-screenshots:ci-screenshots 2>/dev/null || git branch ci-screenshots "$(git commit-tree "$(git hash-object -t tree /dev/null)" -m "Screenshots")"
           dir=$(mktemp -d)
           git worktree add "$dir" ci-screenshots
+          git -C "$dir" rm -rq --ignore-unmatch watch
           mkdir -p "$dir/watch"
-          cp out/*.png out/*.log out/*.txt "$dir/watch/" 2>/dev/null || cp out/*.png "$dir/watch/"
+          cp out/*.png "$dir/watch/"
+          cp out/errors.txt "$dir/watch/" 2>/dev/null || true
           cd "$dir"
           git add -A
           git commit -m "Watch screenshots for ${GITHUB_SHA::7}" || exit 0
           git push origin ci-screenshots
 
-  baseline:
-    name: Image baseline
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Run the image's own tester on a trivial app
-        run: |
-          mkdir -p hello/source hello/resources/drawables hello/resources/strings hello/bin
-          cp watch/resources/drawables/launcher_icon.png hello/resources/drawables/
-          cat > hello/manifest.xml <<'XML'
-          <?xml version="1.0"?>
-          <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
-              <iq:application entry="HelloApp" id="b43d2a5ecd6f44c4a1ddbef45471a099" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.4.0" name="@Strings.AppName" type="watch-app" version="0.1.0">
-                  <iq:products><iq:product id="fenix7"/></iq:products>
-                  <iq:permissions/><iq:languages/><iq:barrels/>
-              </iq:application>
-          </iq:manifest>
-          XML
-          echo 'project.manifest = manifest.xml' > hello/monkey.jungle
-          echo '<strings><string id="AppName">Hello</string></strings>' > hello/resources/strings/strings.xml
-          echo '<drawables><bitmap id="LauncherIcon" filename="launcher_icon.png"/></drawables>' > hello/resources/drawables/drawables.xml
-          cat > hello/source/HelloApp.mc <<'MC'
-          import Toybox.Application;
-          import Toybox.Lang;
-          import Toybox.Test;
-          import Toybox.WatchUi;
-          class HelloApp extends Application.AppBase {
-              function initialize() { AppBase.initialize(); }
-              function getInitialView() as [Views] or [Views, InputDelegates] { return [new WatchUi.View()]; }
-          }
-          (:test)
-          function passes(logger as Test.Logger) as Boolean { return true; }
-          MC
-          timeout 180 docker run --rm -v "$PWD/hello:/app" -w /app ghcr.io/matco/connectiq-tester:latest fenix7; echo "exit $?"

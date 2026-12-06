@@ -34,7 +34,6 @@ import Toybox.Application;
 import Toybox.Communications;
 import Toybox.Lang;
 import Toybox.Timer;
-import Toybox.System;
 import Toybox.Time;
 
 class DemoMessage {
@@ -62,7 +61,6 @@ class DemoSeed {
     }
 
     function run() as Void {
-        System.println("demo seed run alert=$alert");
         if ($alert) {
             _timer = new Timer.Timer();
             _timer.start(method(:alert), 2000, false);
@@ -70,8 +68,6 @@ class DemoSeed {
     }
 
     function alert() as Void {
-        System.println("demo alert fired");
-        System.println("data ok");
         PhoneMessages.onMessage(new DemoMessage({
             "t" => "alert", "title" => "Front door", "body" => "Someone is at the front door.", "r" => "On my way|Leave it|Call me"
         }) as Communications.PhoneAppMessage);
@@ -86,8 +82,6 @@ MC
   sed -i 's/^    function refresh() as Void {/&\n        return;/' "$dir/source/MainDelegate.mc"
   sed -i 's/^        _delegate.refresh();//' "$dir/source/BridgeApp.mc"
   sed -i 's/^    function onTemporalEvent() as Void {/&\n        return;/' "$dir/source/BackgroundService.mc"
-  sed -i 's/^import Toybox.Application;/&\nimport Toybox.System;/' "$dir/source/MainMenu.mc"
-  sed -i 's/^        return menu;/        System.println("menu built, entities=" + HaConfig.entityIds().size() + " scripts=" + HaConfig.scriptIds().size() + " configured=" + HaConfig.isConfigured());\n        return menu;/' "$dir/source/MainMenu.mc"
   (cd "$dir" && monkeyc -f monkey.jungle -d "$device" -o bin/app.prg -y /tmp/key.der) || return 1
 }
 
@@ -102,12 +96,14 @@ run_variant() {
   sleep 5
   (cd "$dir" && monkeydo bin/app.prg "$device" > "/out/monkeydo-$variant-$device.log" 2>&1 &)
   sleep 12
-  # No window manager here, so give the simulator's main window the keyboard focus by hand.
+  # No window manager here, so give the simulator's main window (the largest) the keyboard focus.
+  W=""; best=0
   for w in $(xdotool search --class Simulator); do
-    xdotool getwindowgeometry "$w" | grep -q 'Geometry: 4[0-9][0-9]x6' && W="$w"
+    size=$(xdotool getwindowgeometry "$w" | awk '/Geometry/{print $2}')
+    area=$(( ${size%x*} * ${size#*x} ))
+    [ "$area" -gt "$best" ] && { best="$area"; W="$w"; echo "$size" > "/out/$device.geom"; }
   done
-  echo "main window: ${W:-none}" >> /out/focus.txt
-  [ -n "${W:-}" ] && xdotool windowfocus "$W"
+  [ -n "$W" ] && xdotool windowfocus "$W"
   xdotool mousemove 220 300; sleep 1
   if [ "$variant" != glance ]; then
     # Settings > Glance Launch Mode > Launch in Normal mode, so the app opens instead of its glance.
