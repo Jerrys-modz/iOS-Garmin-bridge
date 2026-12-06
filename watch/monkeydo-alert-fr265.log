@@ -1,11 +1,6 @@
 
 Error: Illegal Access (Out of Bounds)
-Details: Class not available to 'Background'
+Details: Could not access symbol 'Rez'
 Stack: 
-  - onStart() at /tmp/demo-alert-fr265/source/BridgeApp.mc:29 0x100003f1 
-
-Error: Illegal Access (Out of Bounds)
-Details: Class not available to 'Glance'
-Stack: 
-  - onStart() at /tmp/demo-alert-fr265/source/BridgeApp.mc:29 0x100003f1 
+  - onUpdate() at /tmp/demo-alert-fr265/source/BridgeGlance.mc:20 0x1000082c 
 Encountered an app crash.
