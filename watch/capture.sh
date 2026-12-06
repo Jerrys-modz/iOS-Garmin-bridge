@@ -48,7 +48,7 @@ import Toybox.Test;
 import Toybox.WatchUi;
 class HelloApp extends Application.AppBase {
     function initialize() { AppBase.initialize(); }
-    function getInitialView() as [Views] { return [new WatchUi.View()]; }
+    function getInitialView() as [Views] or [Views, InputDelegates] { return [new WatchUi.View()]; }
 }
 (:test)
 function passes(logger as Test.Logger) as Boolean { return true; }
