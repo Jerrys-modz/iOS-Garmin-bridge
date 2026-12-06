@@ -104,7 +104,15 @@ run_variant() {
   sleep 5
   (cd "$dir" && monkeydo bin/app.prg "$device" > "/out/monkeydo-$variant-$device.log" 2>&1 &)
   sleep 12
+  # No window manager here, so give the simulator's main window the keyboard focus by hand.
+  for w in $(xdotool search --class Simulator); do
+    xdotool getwindowgeometry "$w" | grep -q 'Geometry: 4[0-9][0-9]x6' && W="$w"
+  done
+  echo "main window: ${W:-none}" >> /out/focus.txt
+  [ -n "${W:-}" ] && xdotool windowfocus "$W"
   xdotool mousemove 220 300; sleep 1
+  xdotool key Return; sleep 4
+  shot "$device-0-launched"
   case "$variant" in
     glance)
       shot "$device-0-glance" ;;
