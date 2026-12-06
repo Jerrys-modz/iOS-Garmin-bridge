@@ -18,9 +18,12 @@ module MainMenu {
         for (var i = 0; i < ids.size(); i += 1) {
             var label = ids[i];
             var sub = "...";
-            if (cached instanceof Dictionary && cached[ids[i]] instanceof Dictionary) {
-                label = cached[ids[i]]["n"];
-                sub = cached[ids[i]]["s"];
+            if (cached instanceof Dictionary) {
+                var entry = cached[ids[i]];
+                if (entry instanceof Dictionary) {
+                    label = entry["n"] as String;
+                    sub = entry["s"] as String;
+                }
             }
             menu.addItem(new WatchUi.MenuItem(label, sub, "e:" + ids[i], null));
         }
