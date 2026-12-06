@@ -1,0 +1,48 @@
+name: Watch app
+
+# Compiles the Monkey C watch app with Garmin's Connect IQ SDK.
+on:
+  pull_request:
+    paths: ['watch/**', '.github/workflows/watch.yml']
+  push:
+    branches: [main]
+    paths: ['watch/**', '.github/workflows/watch.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile Monkey C
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install the Connect IQ SDK
+        run: |
+          set -euo pipefail
+          curl -fsSL https://developer.garmin.com/downloads/connect-iq/sdks/sdks.json -o sdks.json
+          cat sdks.json | head -c 600
+          url=$(jq -r 'to_entries | sort_by(.value.version // .key) | last | .value.linux // .value.url // empty' sdks.json || true)
+          echo "sdk url: $url"
+          test -n "$url"
+          curl -fsSL "$url" -o sdk.zip
+          mkdir -p "$HOME/ciq" && unzip -q sdk.zip -d "$HOME/ciq"
+          echo "CIQ_SDK=$(dirname "$(find "$HOME/ciq" -name monkeyc -path '*bin*' | head -1)")" >> "$GITHUB_ENV"
+
+      - name: Compile
+        working-directory: watch
+        run: |
+          set -euo pipefail
+          openssl genrsa -out key.pem 4096
+          openssl pkcs8 -topk8 -inform PEM -outform DER -in key.pem -out developer_key.der -nocrypt
+          "$CIQ_SDK/monkeyc" -f monkey.jungle -o bridge.prg -y developer_key.der -d fenix7 -w
