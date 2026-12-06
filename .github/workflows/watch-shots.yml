@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   shots:
@@ -15,8 +15,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
 
       - name: Run the simulator and capture
         run: |
@@ -29,3 +27,22 @@ jobs:
         with:
           name: watch-screenshots
           path: out/
+
+      # Keeps the latest pictures on a branch so they can be viewed without downloading the artifact.
+      - name: Publish to the ci-screenshots branch
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          shopt -s nullglob
+          files=(out/*.png)
+          [ ${#files[@]} -gt 0 ] || exit 0
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin ci-screenshots:ci-screenshots 2>/dev/null || git branch ci-screenshots "$(git commit-tree "$(git hash-object -t tree /dev/null)" -m "Screenshots")"
+          dir=$(mktemp -d)
+          git worktree add "$dir" ci-screenshots
+          mkdir -p "$dir/watch"
+          cp out/*.png out/*.log out/*.txt "$dir/watch/" 2>/dev/null || cp out/*.png "$dir/watch/"
+          cd "$dir"
+          git add -A
+          git commit -m "Watch screenshots for ${GITHUB_SHA::7}" || exit 0
+          git push origin ci-screenshots
