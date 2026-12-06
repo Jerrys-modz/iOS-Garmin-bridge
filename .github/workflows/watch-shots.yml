@@ -1,0 +1,24 @@
+name: Watch screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Look inside the image
+        run: |
+          docker run --rm --entrypoint bash ghcr.io/matco/connectiq-tester:latest -c '
+            which Xvfb xvfb-run xdotool import scrot xwd ffmpeg connectiq monkeydo shell 2>&1
+            ls /opt /root 2>/dev/null | head -30
+            find / -maxdepth 4 \( -name "connectiq" -o -name monkeydo -o -name simulator \) 2>/dev/null | head
+            cat /entrypoint* /*.sh 2>/dev/null | head -60
+            docker-entrypoint 2>/dev/null; echo done'
