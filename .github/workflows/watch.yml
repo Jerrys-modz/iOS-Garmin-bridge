@@ -1,12 +1,9 @@
 name: Watch app
 
 # Compiles the Monkey C watch app with Garmin's Connect IQ SDK.
+# Manual only for now: the SDK installs, but the device definitions (fenix7 and the rest) come from
+# Garmin's SDK Manager, which needs a Garmin login, so the compile stops at the device lookup.
 on:
-  pull_request:
-    paths: ['watch/**', '.github/workflows/watch.yml']
-  push:
-    branches: [main]
-    paths: ['watch/**', '.github/workflows/watch.yml']
   workflow_dispatch:
 
 permissions:
