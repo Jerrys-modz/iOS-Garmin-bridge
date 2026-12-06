@@ -31,6 +31,7 @@ XML
   local alert="false"; [ "$variant" = alert ] && alert="true"
   cat > "$dir/source/DemoSeed.mc" <<MC
 import Toybox.Application;
+import Toybox.Communications;
 import Toybox.Lang;
 import Toybox.Timer;
 import Toybox.Time;
