@@ -81,6 +81,9 @@ MC
   # No network in the demo: keep the sample states instead of fetching them.
   sed -i 's/^    function refresh() as Void {/&\n        return;/' "$dir/source/MainDelegate.mc"
   sed -i 's/^        _delegate.refresh();//' "$dir/source/BridgeApp.mc"
+  # The simulator starts a glance and will not open the app from it, so the app screens are shot
+  # without one; the glance variant keeps it.
+  [ "$variant" = glance ] || sed -i 's/return \[new BridgeGlance()\];/return null;/' "$dir/source/BridgeApp.mc"
   sed -i 's/^    private function registerBackground() as Void {/&\n        return;/' "$dir/source/BridgeApp.mc"
   (cd "$dir" && monkeyc -f monkey.jungle -d "$device" -o bin/app.prg -y /tmp/key.der) || return 1
 }
@@ -96,23 +99,23 @@ run_variant() {
   sleep 5
   (cd "$dir" && monkeydo bin/app.prg "$device" > "/out/monkeydo-$variant-$device.log" 2>&1 &)
   sleep 12
-  shot "$device-0-glance"
   xdotool mousemove 220 300; sleep 1
-  xdotool mousemove 208 300 click 1; sleep 3; shot "$device-0b-click-screen"
-  xdotool mousemove 386 205 click 1; sleep 3; shot "$device-0c-click-start"
-  xdotool mousemove 346 198 click 1; sleep 3; shot "$device-0d-click-label"
-  if [ "$variant" = menu ]; then
-    shot "$device-1-menu"
-    xdotool key Down Down; sleep 2; shot "$device-2-menu-scrolled"
-    xdotool key Down Down Down; sleep 2; shot "$device-3-menu-scripts"
-  else
-    sleep 2; shot "$device-4-alert"
-    xdotool key Return; sleep 3; shot "$device-5-replies"
-  fi
+  case "$variant" in
+    glance)
+      shot "$device-0-glance" ;;
+    menu)
+      shot "$device-1-menu"
+      xdotool key Down Down; sleep 2; shot "$device-2-menu-scrolled"
+      xdotool key Down Down Down; sleep 2; shot "$device-3-menu-scripts" ;;
+    alert)
+      sleep 2; shot "$device-4-alert"
+      xdotool key Return; sleep 3; shot "$device-5-replies" ;;
+  esac
   pkill -f MonkeyDoDeux; pkill -x shell; pkill -x simulator; pkill Xvfb; sleep 2
 }
 
 for d in $DEVICES; do
+  run_variant glance "$d"
   run_variant menu "$d"
   run_variant alert "$d"
 done
