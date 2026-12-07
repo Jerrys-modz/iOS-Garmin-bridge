@@ -63,11 +63,11 @@ class FocusDelegate extends WatchUi.Menu2InputDelegate {
         _item = item;
         item.setSubLabel(WatchUi.loadResource(Rez.Strings.Loading));
         WatchUi.requestUpdate();
-        _firer = new EventFirer(method(:onDone));
+        _firer = new EventFirer(method(:onFocusSent));
         _firer.fire(FOCUS_EVENT, { "mode" => mode, "on" => on });
     }
 
-    function onDone(ok as Boolean) as Void {
+    function onFocusSent(ok as Boolean) as Void {
         if (_item != null) {
             _item.setSubLabel(WatchUi.loadResource(ok ? Rez.Strings.Requested : Rez.Strings.Failed));
             WatchUi.requestUpdate();
