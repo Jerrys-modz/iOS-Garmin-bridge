@@ -1,4 +1,4 @@
-import { focusCommandTitle, focusFromHelperState, focusShortcutUrl, parseFocusCommand } from '@/domain/focus';
+import { FOCUS_REQUEST_EVENT, focusCommandTitle, focusFromHelperState, focusShortcutUrl, parseFocusCommand } from '@/domain/focus';
 
 describe('focus commands', () => {
   it('round trips', () => {
@@ -22,4 +22,8 @@ describe('focus helpers', () => {
     expect(focusFromHelperState('Off')).toBe('Off');
     expect(focusFromHelperState('unavailable')).toBe('Off');
   });
+});
+
+it('names the event the watch fires', () => {
+  expect(FOCUS_REQUEST_EVENT).toBe('garmin_bridge_focus');
 });

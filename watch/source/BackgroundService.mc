@@ -17,7 +17,7 @@ class BackgroundService extends System.ServiceDelegate {
             Background.exit(null);
             return;
         }
-        _fetcher = new StateFetcher(HaConfig.entityIds(), method(:onDone));
+        _fetcher = new StateFetcher(HaConfig.fetchIds(), method(:onDone));
         _fetcher.start();
     }
 

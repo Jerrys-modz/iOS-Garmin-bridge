@@ -17,9 +17,15 @@ automation:
           title: Front door
           message: Opened just now
           replies: true   # attach the canned replies from the app settings
+          priority: high  # optional: long double vibration, lit screen, red title
+          tag: front_door # optional: a newer alert with the same tag replaces the older one in the history
 ```
 
 The phone app holds a websocket to Home Assistant, turns the event into a watch message (title cut to 24 characters, body to 120) and sends it over Connect IQ. The watch vibrates and shows it; Select opens the replies.
+
+## Alert history
+
+The watch keeps the last ten alerts (newest first, one per tag) in its **Alerts** row, so a missed alert is still there. Selecting one reopens it silently, without replies.
 
 ## Watch to phone
 

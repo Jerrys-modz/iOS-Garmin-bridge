@@ -11,4 +11,10 @@
     <string id="Failed">Failed</string>
     <string id="Reply">Reply</string>
     <string id="SelectToReply">Select to reply</string>
+    <string id="Focus">Focus</string>
+    <string id="FocusOff">Turn off</string>
+    <string id="On">On</string>
+    <string id="Requested">Requested</string>
+    <string id="RecentAlerts">Alerts</string>
+    <string id="NoAlerts">None</string>
 </strings>

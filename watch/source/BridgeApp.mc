@@ -7,6 +7,12 @@ import Toybox.WatchUi;
 
 const STORE_STATES = "states";
 const STORE_UPDATED = "updated";
+const STORE_ALERTS = "alerts";
+
+// The Home Assistant helper that mirrors the iPhone's Focus, and the event the watch fires to
+// ask for a change (docs/focus-sync.md).
+const FOCUS_ENTITY = "input_select.iphone_focus";
+const FOCUS_EVENT = "garmin_bridge_focus";
 
 // Stores a fresh set of states for the glance and the main view.
 (:background :glance)
@@ -27,6 +33,13 @@ class BridgeApp extends Application.AppBase {
     // do not exist, so only code that every process can reach goes here.
     function onStart(state as Dictionary or Null) as Void {
         registerBackground();
+    }
+
+    // A new alert was stored: update the Alerts row in the main list.
+    function onAlertsChanged() as Void {
+        if (_delegate != null) {
+            _delegate.showStates();
+        }
     }
 
     function onSettingsChanged() as Void {

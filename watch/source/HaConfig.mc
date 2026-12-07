@@ -34,6 +34,18 @@ module HaConfig {
         return splitList(getString("entities"));
     }
 
+    // The configured entities plus the Focus helper, so the Focus row always has a state.
+    function fetchIds() as Array<String> {
+        var ids = entityIds();
+        for (var i = 0; i < ids.size(); i += 1) {
+            if (ids[i].equals(FOCUS_ENTITY)) {
+                return ids;
+            }
+        }
+        ids.add(FOCUS_ENTITY);
+        return ids;
+    }
+
     function scriptIds() as Array<String> {
         return splitList(getString("scripts"));
     }

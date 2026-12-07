@@ -9,6 +9,10 @@ describe('alerts and replies', () => {
   it('only attaches replies when asked and available', () => {
     expect(alertFromEvent({ title: 'a', replies: true }, [])).toEqual({ kind: 'alert', title: 'a', body: '' });
   });
+  it('carries priority and tag from the event', () => {
+    expect(alertFromEvent({ title: 'a', priority: 'high', tag: 'door' }, [])).toEqual({ kind: 'alert', title: 'a', body: '', priority: 'high', tag: 'door' });
+    expect(alertFromEvent({ title: 'a', priority: 'loud', tag: '' }, [])).toEqual({ kind: 'alert', title: 'a', body: '' });
+  });
   it('looks up replies by index', () => {
     expect(replyForId(['a', 'b'], '1')).toBe('b');
     expect(replyForId(['a'], '5')).toBeNull();

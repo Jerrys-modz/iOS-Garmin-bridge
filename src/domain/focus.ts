@@ -33,3 +33,9 @@ export function focusShortcutUrl(mode: FocusMode, on: boolean): string {
 export function focusFromHelperState(state: string): FocusMode | typeof FOCUS_OFF {
   return FOCUS_MODES.find((m) => m === state) ?? FOCUS_OFF;
 }
+
+/**
+ * Event the watch fires in Home Assistant to ask for a Focus change (`mode`, `on`). An automation
+ * turns it into the notification command the iPhone's Shortcut acts on (docs/focus-sync.md).
+ */
+export const FOCUS_REQUEST_EVENT = 'garmin_bridge_focus';

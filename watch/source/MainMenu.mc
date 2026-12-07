@@ -5,6 +5,12 @@ import Toybox.WatchUi;
 // Builds the main list: one row per entity (with its state as the sub label),
 // then one row per script (tap to run).
 module MainMenu {
+    // "None" or how many alerts are in the history.
+    function alertsSummary() as String {
+        var n = AlertLog.count();
+        return n == 0 ? WatchUi.loadResource(Rez.Strings.NoAlerts) as String : n.toString();
+    }
+
     function build() as WatchUi.Menu2 {
         var menu = new WatchUi.Menu2({ :title => WatchUi.loadResource(Rez.Strings.AppName) });
 
@@ -12,6 +18,9 @@ module MainMenu {
             menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.NotConfigured), null, "none", null));
             return menu;
         }
+
+        menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.Focus), FocusMenu.current(), "focus", null));
+        menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.RecentAlerts), alertsSummary(), "alerts", null));
 
         var cached = Application.Storage.getValue(STORE_STATES);
         var ids = HaConfig.entityIds();

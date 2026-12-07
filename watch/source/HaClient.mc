@@ -87,3 +87,35 @@ class ScriptRunner {
         _done.invoke(code == 200);
     }
 }
+
+// Fires a Home Assistant event (POST /api/events/<name>) with a data payload. The reply body is
+// ignored.
+(:background)
+class EventFirer {
+    private var _done as Method(ok as Boolean) as Void;
+
+    function initialize(done as Method(ok as Boolean) as Void) {
+        _done = done;
+    }
+
+    function fire(name as String, data as Dictionary) as Void {
+        var options = {
+            :method => Communications.HTTP_REQUEST_METHOD_POST,
+            :headers => {
+                "Authorization" => "Bearer " + HaConfig.token(),
+                "Content-Type" => Communications.REQUEST_CONTENT_TYPE_JSON
+            },
+            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_TEXT_PLAIN
+        };
+        Communications.makeWebRequest(
+            HaConfig.baseUrl() + "/api/events/" + name,
+            data,
+            options,
+            method(:onResult)
+        );
+    }
+
+    function onResult(code as Number, data as Dictionary or String or Null) as Void {
+        _done.invoke(code == 200);
+    }
+}
