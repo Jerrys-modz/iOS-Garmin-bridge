@@ -1,0 +1,20 @@
+<strings>
+    <string id="AppName" scope="glance">HA Bridge</string>
+    <string id="SetUrl">Home Assistant URL (https)</string>
+    <string id="SetToken">Long-lived access token</string>
+    <string id="SetEntities">Entities to show (comma separated)</string>
+    <string id="SetScripts">Scripts to run (comma separated)</string>
+    <string id="NotConfigured" scope="glance">Set the Home Assistant URL and token in Garmin Connect</string>
+    <string id="Loading">Updating...</string>
+    <string id="TapToRun">Tap to run</string>
+    <string id="Sent">Sent</string>
+    <string id="Failed">Failed</string>
+    <string id="Reply">Reply</string>
+    <string id="SelectToReply">Select to reply</string>
+    <string id="Focus">Focus</string>
+    <string id="FocusOff">Turn off</string>
+    <string id="On">On</string>
+    <string id="Requested">Requested</string>
+    <string id="RecentAlerts">Alerts</string>
+    <string id="NoAlerts">None</string>
+</strings>

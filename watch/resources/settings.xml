@@ -1,0 +1,16 @@
+<resources>
+    <settings>
+        <setting propertyKey="@Properties.haUrl" title="@Strings.SetUrl">
+            <settingConfig type="alphaNumeric"/>
+        </setting>
+        <setting propertyKey="@Properties.haToken" title="@Strings.SetToken">
+            <settingConfig type="alphaNumeric"/>
+        </setting>
+        <setting propertyKey="@Properties.entities" title="@Strings.SetEntities">
+            <settingConfig type="alphaNumeric"/>
+        </setting>
+        <setting propertyKey="@Properties.scripts" title="@Strings.SetScripts">
+            <settingConfig type="alphaNumeric"/>
+        </setting>
+    </settings>
+</resources>
