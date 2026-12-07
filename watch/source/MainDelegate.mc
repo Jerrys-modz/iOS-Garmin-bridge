@@ -21,7 +21,7 @@ class MainDelegate extends WatchUi.Menu2InputDelegate {
         if (!HaConfig.isConfigured()) {
             return;
         }
-        _fetcher = new StateFetcher(HaConfig.entityIds(), method(:onFetched));
+        _fetcher = new StateFetcher(HaConfig.fetchIds(), method(:onFetched));
         _fetcher.start();
     }
 
@@ -32,21 +32,34 @@ class MainDelegate extends WatchUi.Menu2InputDelegate {
 
     // Copies the cached states into the visible rows.
     function showStates() as Void {
+        setSubLabelById("alerts", MainMenu.alertsSummary());
         var cached = Application.Storage.getValue(STORE_STATES);
         if (!(cached instanceof Dictionary)) {
+            WatchUi.requestUpdate();
             return;
         }
         var ids = HaConfig.entityIds();
         for (var i = 0; i < ids.size(); i += 1) {
             var entry = cached[ids[i]];
-            var item = _menu.getItem(i);
+            var index = _menu.findItemById("e:" + ids[i]);
+            var item = index >= 0 ? _menu.getItem(index) : null;
             if (entry instanceof Dictionary && item != null) {
                 item.setLabel(entry["n"]);
                 item.setSubLabel(entry["s"]);
-                _menu.updateItem(item, i);
+                _menu.updateItem(item, index);
             }
         }
+        setSubLabelById("focus", FocusMenu.current());
         WatchUi.requestUpdate();
+    }
+
+    private function setSubLabelById(id as String, text as String) as Void {
+        var index = _menu.findItemById(id);
+        var item = index >= 0 ? _menu.getItem(index) : null;
+        if (item != null) {
+            item.setSubLabel(text);
+            _menu.updateItem(item, index);
+        }
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
@@ -55,6 +68,16 @@ class MainDelegate extends WatchUi.Menu2InputDelegate {
             return;
         }
         if (id.equals("none")) {
+            return;
+        }
+        if (id.equals("focus")) {
+            WatchUi.pushView(FocusMenu.build(), new FocusDelegate(), WatchUi.SLIDE_LEFT);
+            return;
+        }
+        if (id.equals("alerts")) {
+            if (AlertLog.count() > 0) {
+                WatchUi.pushView(AlertsMenu.build(), new AlertsDelegate(), WatchUi.SLIDE_LEFT);
+            }
             return;
         }
         if (id.substring(0, 2).equals("e:")) {

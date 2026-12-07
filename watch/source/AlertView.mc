@@ -6,20 +6,39 @@ import Toybox.WatchUi;
 
 // Shows an alert sent by the phone app: title, body, and (on select) the canned replies.
 class AlertView extends WatchUi.View {
+    // How the alert gets the person's attention.
+    enum { SILENT, NORMAL, HIGH }
+
     private var _title as String;
     private var _body as String;
     private var _hint as String;
+    private var _level as Number;
 
-    function initialize(title as String, body as String, hasReplies as Boolean) {
+    function initialize(title as String, body as String, hasReplies as Boolean, level as Number) {
         View.initialize();
         _title = title;
         _body = body;
+        _level = level;
         _hint = hasReplies ? WatchUi.loadResource(Rez.Strings.SelectToReply) as String : "";
     }
 
     function onShow() as Void {
+        if (_level == SILENT) {
+            return;
+        }
+        if (_level == HIGH && Attention has :backlight) {
+            Attention.backlight(true);
+        }
         if (Attention has :vibrate) {
-            Attention.vibrate([new Attention.VibeProfile(75, 300)]);
+            if (_level == HIGH) {
+                Attention.vibrate([
+                    new Attention.VibeProfile(100, 500),
+                    new Attention.VibeProfile(0, 150),
+                    new Attention.VibeProfile(100, 500)
+                ]);
+            } else {
+                Attention.vibrate([new Attention.VibeProfile(75, 300)]);
+            }
         }
     }
 
@@ -28,7 +47,9 @@ class AlertView extends WatchUi.View {
         dc.clear();
         var w = dc.getWidth();
         var h = dc.getHeight();
+        dc.setColor(_level == HIGH ? Graphics.COLOR_RED : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 0.12, Graphics.FONT_SMALL, _title, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         var area = new WatchUi.TextArea({
             :text => _body,
             :color => Graphics.COLOR_WHITE,

@@ -22,6 +22,10 @@ module PhoneMessages {
         if (data["r"] instanceof String) {
             replies = HaConfig.splitOn(data["r"], "|");
         }
-        WatchUi.pushView(new AlertView(title, body, replies.size() > 0), new AlertDelegate(replies), WatchUi.SLIDE_UP);
+        var tag = data["g"] instanceof String ? data["g"] : "";
+        var high = "h".equals(data["p"]);
+        AlertLog.add(title, body, tag, high);
+        var level = high ? AlertView.HIGH : AlertView.NORMAL;
+        WatchUi.pushView(new AlertView(title, body, replies.size() > 0, level), new AlertDelegate(replies), WatchUi.SLIDE_UP);
     }
 }
