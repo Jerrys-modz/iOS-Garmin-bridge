@@ -129,7 +129,7 @@ run_variant() {
     focus)
       xdotool mousemove 208 300 click 1; sleep 2; shot "$device-6-focus" ;;
     history)
-      xdotool key Down; sleep 3; xdotool mousemove 208 300 click 1; sleep 2; shot "$device-7-alerts" ;;
+      xdotool mousemove 190 372 click 1; sleep 2; shot "$device-7-alerts" ;;
     alert)
       shot "$device-4-alert"
       xdotool mousemove 208 300 click 1; sleep 2; shot "$device-5-replies" ;;
