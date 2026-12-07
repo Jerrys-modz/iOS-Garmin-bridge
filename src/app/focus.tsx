@@ -76,7 +76,7 @@ export default function Focus() {
       </Card>
       <Card>
         <Heading>From the watch or Home Assistant</Heading>
-        <Body muted>The watch's Focus row fires the garmin_bridge_focus event; an automation turns it into this command.</Body>
+        <Body muted>The Focus row on the watch fires the garmin_bridge_focus event; an automation turns it into this command.</Body>
         <Body muted>A notification with a title like this runs the matching Shortcut:</Body>
         <Body>{focusCommandTitle('Sleep', true)}</Body>
         <Body muted>Steps are in docs/focus-sync.md.</Body>
